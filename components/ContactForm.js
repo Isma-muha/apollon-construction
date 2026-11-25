@@ -1,14 +1,41 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 // Envoi via /api/contact (SMTP Hostinger, voir lib/mail.js). Après succès : page /[lang]/contact/merci
 // (URL utilisable comme conversion Google Ads).
+
+// Fautes de frappe fréquentes dans le domaine de l'e-mail (ex. « gmail.con », vu dans un lead réel
+// du 14/11/2026) : on propose la correction, sans jamais modifier l'adresse sans clic du visiteur.
+const DOMAIN_FIX = { "gmail.co": "gmail.com", "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gnail.com": "gmail.com", "gmail.cm": "gmail.com", "hotmal.com": "hotmail.com", "hotmial.com": "hotmail.com", "hotmail.cm": "hotmail.com", "outlok.com": "outlook.com", "outlook.cm": "outlook.com", "yahooo.com": "yahoo.com", "skynet.bd": "skynet.be", "telenet.bd": "telenet.be" };
+function suggestEmail(v) {
+  const m = String(v || "").trim().toLowerCase().match(/^([^@\s]+)@([^@\s]+)$/);
+  if (!m) return "";
+  let d = m[2];
+  if (DOMAIN_FIX[d]) d = DOMAIN_FIX[d];
+  else if (/\.con$/.test(d)) d = d.replace(/\.con$/, ".com");
+  else if (/\.bee$/.test(d)) d = d.replace(/\.bee$/, ".be");
+  return d !== m[2] ? `${m[1]}@${d}` : "";
+}
+const DID_YOU_MEAN = { fr: "Vouliez-vous dire", nl: "Bedoelde u", en: "Did you mean" };
 export default function ContactForm({ fm, services, defaultService, lang = "fr", compact = false, dark = false }) {
   const router = useRouter();
   const [state, setState] = useState("idle");
   const [service, setService] = useState(defaultService || (services[0] && services[0].id) || "");
   const [ads, setAds] = useState({});
+  const [fix, setFix] = useState("");
+  const formRef = useRef(null);
+  const checkEmail = (e) => setFix(suggestEmail(e.target.value));
+  const applyFix = () => {
+    const el = formRef.current && formRef.current.elements.namedItem("email");
+    if (el) el.value = fix;
+    setFix("");
+  };
+  const fixHint = fix ? (
+    <button type="button" onClick={applyFix} style={{ justifySelf: "start", background: "none", border: 0, padding: 0, marginTop: -8, fontSize: 13, color: "#11642e", textDecoration: "underline", textUnderlineOffset: 3, cursor: "pointer", textAlign: "left" }}>
+      {DID_YOU_MEAN[lang] || DID_YOU_MEAN.fr} {fix} ?
+    </button>
+  ) : null;
 
   useEffect(() => {
     try {
@@ -59,6 +86,7 @@ export default function ContactForm({ fm, services, defaultService, lang = "fr",
       )}
       <form
         id="cform"
+        ref={formRef}
         hidden={sent}
         onSubmit={submit}
         style={{ display: "grid", gap: compact ? 18 : 26 }}
@@ -67,7 +95,8 @@ export default function ContactForm({ fm, services, defaultService, lang = "fr",
           <>
             <label className="fld"><span>{fm.name} *</span><input name="name" required autoComplete="name" /></label>
             <label className="fld"><span>{fm.phone} *</span><input name="phone" type="tel" required autoComplete="tel" inputMode="tel" /></label>
-            <label className="fld"><span>{fm.email}</span><input name="email" type="email" autoComplete="email" inputMode="email" /></label>
+            <label className="fld"><span>{fm.email}</span><input name="email" type="email" autoComplete="email" inputMode="email" onBlur={checkEmail} /></label>
+            {fixHint}
             <input type="hidden" name="service" value={service} />
             <input type="hidden" name="profile" value={fm.profiles[0]} />
             <label className="fld"><span>{fm.message}</span><textarea name="message" rows={3} placeholder={fm.messagePh} /></label>
@@ -79,7 +108,10 @@ export default function ContactForm({ fm, services, defaultService, lang = "fr",
               <label className="fld"><span>{fm.phone} *</span><input name="phone" type="tel" required autoComplete="tel" /></label>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 26 }}>
-              <label className="fld"><span>{fm.email}</span><input name="email" type="email" autoComplete="email" /></label>
+              <div style={{ display: "grid", gap: 14 }}>
+                <label className="fld"><span>{fm.email}</span><input name="email" type="email" autoComplete="email" onBlur={checkEmail} /></label>
+                {fixHint}
+              </div>
               <label className="fld">
                 <span>{fm.profile}</span>
                 <select name="profile" defaultValue={fm.profiles[0]}>

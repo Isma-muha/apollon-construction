@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { T, SERVICES, EMAIL, SOCIAL, localizeService } from "@/lib/site-data";
+import { T, SERVICES, GUIDES, GUIDES_UI, EMAIL, SOCIAL, localizeService } from "@/lib/site-data";
 import { PhoneList } from "@/components/Blocks";
 
 export default function SiteFooter({ lang }) {
@@ -37,6 +37,10 @@ export default function SiteFooter({ lang }) {
             <Link href={`/${lang}`} style={{ color: "#f3eee4" }}>{t.nav.home}</Link>
             <Link href={`/${lang}/realisations`} style={{ color: "#f3eee4" }}>{t.nav.projects}</Link>
             <Link href={`/${lang}/primes`} style={{ color: "#f3eee4" }}>{t.nav.primes}</Link>
+            <Link href={`/${lang}/conseils`} style={{ color: "#f3eee4" }}>{GUIDES_UI[lang].nav}</Link>
+            {GUIDES.map((g) => (
+              <Link key={g.slug} href={`/${lang}/conseils/${g.slug}`} style={{ color: "#b8b1a3", paddingLeft: 12 }}>{g[lang].card}</Link>
+            ))}
             <Link href={`/${lang}/contact`} style={{ color: "#f3eee4" }}>{t.nav.contact}</Link>
             <Link href={`/${lang}/mentions-legales`} style={{ color: "#8f887a" }}>{t.footer.legal}</Link>
             <Link href={`/${lang}/confidentialite`} style={{ color: "#8f887a" }}>{t.footer.rgpd}</Link>

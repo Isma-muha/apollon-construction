@@ -2,6 +2,8 @@
 // + hand-written content for the pages the old site did not have.
 // Run: node tools/compose-data.mjs
 import { SEO as SEO_OVERRIDE } from "./_seo_override.mjs";
+import { PRIMES_2026, PRIMES_UPDATED } from "./_primes2026.mjs";
+import { GUIDES, GUIDES_UI, GUIDES_UPDATED } from "./_guides.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -657,6 +659,11 @@ const PRIMES = per((l) => {
   };
 });
 
+// Mise à jour du 25/11/2026 : l'ancienne version (« valable jusqu'au 30 septembre 2026 ») était
+// devenue fausse. On garde la structure, les étapes et l'appel à l'action ci-dessus, et on remplace
+// tout ce qui décrit les règles par tools/_primes2026.mjs (sources officielles citées).
+for (const l of LANGS) PRIMES[l] = { ...PRIMES[l], ...PRIMES_2026[l] };
+
 // ---------------------------------------------------------------- mentions légales & vie privée
 // Deux pages réelles : avant, le pied de page renvoyait « Mentions légales » et « Politique RGPD »
 // vers un mailto:, donc vers rien. Contenu aligné sur ce que le site fait vraiment
@@ -684,7 +691,7 @@ const LEGAL = per((l) => {
       updatedLabel: F ? "Dernière mise à jour" : N ? "Laatst bijgewerkt" : "Last updated",
       sections: F
         ? [
-            { h2: "Éditeur du site", p: ["Apollon Group SRL, exerçant sous le nom commercial Apollon Construction.", "Siège social : Oudesmidsestraat 20, 1700 Dilbeek, Belgique.", "Numéro d'entreprise (BCE) et TVA : BE 1025.392.245.", "Téléphone : 0499 89 60 86 (FR · NL · EN) et 0471 93 29 18 (FR · EN). E-mail : info@apollonconstruction.be.", "Responsable de la publication : la direction d'Apollon Group SRL."] },
+            { h2: "Éditeur du site", p: ["Apollon Group SRL, exerçant sous le nom commercial Apollon Construction.", "Siège social : Oudesmidsestraat 20, 1700 Dilbeek, Belgique.", "Numéro d'entreprise (BCE) et TVA : BE 1025.392.245.", "Téléphone : 0499 89 60 86 (FR · NL · EN). E-mail : info@apollonconstruction.be.", "Responsable de la publication : la direction d'Apollon Group SRL."] },
             { h2: "Hébergement", p: ["Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com).", "La messagerie qui reçoit les demandes de devis est hébergée par Hostinger."] },
             { h2: "Propriété intellectuelle", p: ["L'ensemble du site — textes, mise en page, logo, marque Apollon Construction — est la propriété d'Apollon Group SRL.", "Les photographies publiées sont celles de nos propres chantiers, prises par notre équipe. Elles ne sont pas issues de banques d'images.", "Toute reproduction, totale ou partielle, sans accord écrit préalable est interdite."] },
             { h2: "Valeur des informations publiées", p: ["Les descriptions de services, délais, taux de TVA et montants de primes sont donnés à titre indicatif. Les aides régionales et les taux applicables évoluent et dépendent de votre Région, de votre situation et de l'âge du logement.", "Seul un devis daté et signé engage Apollon Group SRL sur un prix, un périmètre de travaux et un délai."] },
@@ -701,7 +708,7 @@ const LEGAL = per((l) => {
             { h2: "Toepasselijk recht en geschillen", p: ["Deze website en onze diensten vallen onder het Belgisch recht.", "Bij een geschil zoeken we eerst een minnelijke oplossing: schrijf ons op info@apollonconstruction.be.", "Komt er geen akkoord, dan kan een consument terecht bij de Consumentenombudsdienst, Koning Albert II-laan 8 bus 1, 1000 Brussel (consumentenombudsdienst.be). Zo niet zijn uitsluitend de Belgische rechtbanken van de maatschappelijke zetel bevoegd."] }
           ]
         : [
-            { h2: "Site publisher", p: ["Apollon Group SRL, trading as Apollon Construction.", "Registered office: Oudesmidsestraat 20, 1700 Dilbeek, Belgium.", "Company number (CBE) and VAT: BE 1025.392.245.", "Phone: 0499 89 60 86 (FR · NL · EN) and 0471 93 29 18 (FR · EN). E-mail: info@apollonconstruction.be.", "Responsible for publication: the management of Apollon Group SRL."] },
+            { h2: "Site publisher", p: ["Apollon Group SRL, trading as Apollon Construction.", "Registered office: Oudesmidsestraat 20, 1700 Dilbeek, Belgium.", "Company number (CBE) and VAT: BE 1025.392.245.", "Phone: 0499 89 60 86 (FR · NL · EN). E-mail: info@apollonconstruction.be.", "Responsible for publication: the management of Apollon Group SRL."] },
             { h2: "Hosting", p: ["The site is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States (vercel.com).", "The mailbox receiving quote requests is hosted by Hostinger."] },
             { h2: "Intellectual property", p: ["The entire site — text, layout, logo, the Apollon Construction brand — is the property of Apollon Group SRL.", "The photographs published show our own projects and were taken by our team. They are not stock images.", "Any reproduction, in whole or in part, without prior written agreement is prohibited."] },
             { h2: "Status of the information published", p: ["Service descriptions, lead times, VAT rates and grant amounts are indicative. Regional support and applicable rates change and depend on your Region, your situation and the age of the property.", "Only a dated and signed quote commits Apollon Group SRL to a price, a scope of works and a deadline."] },
@@ -769,8 +776,7 @@ export const LANGS = ${JSON.stringify(LANGS)};
 export const PHONE = "0499 89 60 86";
 export const PHONE_HREF = "tel:+32499896086";
 export const PHONES = [
- { num: "0499 89 60 86", href: "tel:+32499896086", wa: "https://wa.me/32499896086", codes: ["fr", "nl", "en"], langs: "Français · Nederlands · English", tag: "FR · NL · EN" },
- { num: "0471 93 29 18", href: "tel:+32471932918", wa: null, codes: ["fr", "en"], langs: "Français · English", tag: "FR · EN" }
+ { num: "0499 89 60 86", href: "tel:+32499896086", wa: "https://wa.me/32499896086", codes: ["fr", "nl", "en"], langs: "Français · Nederlands · English", tag: "FR · NL · EN" }
 ];
 export const WHATSAPP = "https://wa.me/32499896086";
 export const phonesFor = (lang) => PHONES.filter((p) => p.codes.includes(lang));
@@ -788,6 +794,10 @@ export const AA = ${JSON.stringify(AA, null, 1)};
 export const CASES = ${JSON.stringify(CASES)};
 export const VIDEOS = ${JSON.stringify(VIDEOS, null, 1)};
 export const PRIMES = ${JSON.stringify(PRIMES, null, 1)};
+export const PRIMES_UPDATED = ${JSON.stringify(PRIMES_UPDATED)};
+export const GUIDES = ${JSON.stringify(GUIDES, null, 1)};
+export const GUIDES_UI = ${JSON.stringify(GUIDES_UI, null, 1)};
+export const GUIDES_UPDATED = ${JSON.stringify(GUIDES_UPDATED)};
 export const LEGAL_UPDATED = ${JSON.stringify(LEGAL_UPDATED)};
 export const LEGAL = ${JSON.stringify(LEGAL, null, 1)};
 

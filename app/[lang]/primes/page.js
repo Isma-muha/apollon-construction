@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { Steps, PhoneButtons } from "@/components/Blocks";
-import { T, PRIMES, LANGS, SITE_URL } from "@/lib/site-data";
+import { T, PRIMES, PRIMES_UPDATED, LANGS, SITE_URL } from "@/lib/site-data";
 import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 
 const SERIF = "'Libre Caslon Text',serif";
@@ -24,7 +24,7 @@ export default function PrimesPage({ params }) {
 
   return (
     <div className="pg pg-dark">
-      <JsonLd data={breadcrumbSchema([{ name: t.nav.home, url: `${SITE_URL}/${lang}` }, { name: t.nav.primes, url: `${SITE_URL}/${lang}/primes` }])} />
+      <JsonLd data={[breadcrumbSchema([{ name: t.nav.home, url: `${SITE_URL}/${lang}` }, { name: t.nav.primes, url: `${SITE_URL}/${lang}/primes` }]), { "@context": "https://schema.org", "@type": "WebPage", name: p.seoTitle, description: p.seoDesc, url: `${SITE_URL}/${lang}/primes`, inLanguage: lang, dateModified: PRIMES_UPDATED, publisher: { "@id": `${SITE_URL}/#organization` } }]} />
       <SiteNav lang={lang} active="primes" onDark />
       <main>
 
@@ -53,6 +53,10 @@ export default function PrimesPage({ params }) {
           <div>
             <p style={{ margin: "0 0 14px", fontSize: 17, lineHeight: 1.7, maxWidth: "60ch" }}>{p.tva.text}</p>
             <p style={{ margin: 0, fontSize: 13, color: "#c8ead0", lineHeight: 1.6 }}>{p.tva.note}</p>
+            <p style={{ margin: "18px 0 0", fontSize: 14, display: "flex", gap: "8px 24px", flexWrap: "wrap" }}>
+              <Link href={`/${lang}${p.tva.guide.href}`} style={{ color: "#fff", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>{p.tva.guide.label}</Link>
+              <a href={p.tva.link.href} target="_blank" rel="noopener" style={{ color: "#c8ead0", textDecoration: "underline", textUnderlineOffset: 3 }}>{p.tva.link.label}</a>
+            </p>
           </div>
         </Reveal>
       </section>
@@ -80,9 +84,13 @@ export default function PrimesPage({ params }) {
               <div>
                 <h3 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(26px,2.8vw,40px)", lineHeight: 1.05, margin: "0 0 18px" }}>{d.h}</h3>
                 {d.p.map((x, k) => <p key={k} style={{ margin: "0 0 12px", color: "#5a5449", fontSize: 15, lineHeight: 1.7 }}>{x}</p>)}
-                {d.alert && <div className={`alert ${i === 1 ? "red" : ""}`} style={{ marginTop: 16 }}>{d.alert}</div>}
+                {d.alert && <div className={`alert ${i === 0 ? "red" : ""}`} style={{ marginTop: 16 }}>{d.alert}</div>}
                 {d.ok && <div className="alert ok" style={{ marginTop: 10 }}>{d.ok}</div>}
-                <p style={{ margin: "16px 0 0", fontSize: 13, color: "#11642e" }}>{d.link}</p>
+                {d.link && (
+                  <p style={{ margin: "16px 0 0", fontSize: 13 }}>
+                    <a href={d.link.href} target="_blank" rel="noopener" style={{ color: "#11642e", textDecoration: "underline", textUnderlineOffset: 3 }}>{d.link.label}</a>
+                  </p>
+                )}
               </div>
               <div>
                 {d.rows && (

@@ -34,6 +34,7 @@ export default function SiteNavClient({ lang, active, onDark, t, services, PHONE
     { key: "services", href: `/${lang}/services`, label: t.services, drop: true },
     { key: "projects", href: `/${lang}/realisations`, label: t.projects },
     { key: "primes", href: `/${lang}/primes`, label: t.primes },
+    { key: "guides", href: `/${lang}/conseils`, label: t.guides },
     { key: "contact", href: `/${lang}/contact`, label: t.contact }
   ];
   const langBtns = LANGS.map((l) => (

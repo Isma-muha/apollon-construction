@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 import Ph from "@/components/Ph";
 import JsonLd from "@/components/JsonLd";
 import { Steps, ServiceRows, CaseStudy, Faq, Zones, Pic, PhoneButtons } from "@/components/Blocks";
-import { T, SERVICES, localizeService, LANGS, SITE_URL } from "@/lib/site-data";
+import { T, SERVICES, GUIDES, GUIDES_UI, localizeService, LANGS, SITE_URL } from "@/lib/site-data";
 import { pageMetadata, serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo";
 
 const SERIF = "'Libre Caslon Text',serif";
@@ -29,6 +29,8 @@ export default function ServiceDetail({ params }) {
   const others = s.related.map((id) => list.find((x) => x.id === id)).filter(Boolean);
   const count = String(list.length).padStart(2, "0");
   const process = s.process || t.steps;
+  const guides = GUIDES.filter((g) => g.related.includes(s.id));
+  const gu = GUIDES_UI[lang];
   const processTitle = s.process ? { fr: "Comment ça se passe.", nl: "Hoe verloopt het.", en: "How it works." }[lang] : t.stepsTitle;
 
   return (
@@ -113,6 +115,21 @@ export default function ServiceDetail({ params }) {
       <section style={{ background: "#f3eee4", color: "#0e0f0d", padding: "120px 4vw" }}>
         <Steps steps={process} title={processTitle} />
       </section>
+
+      {/* Guides liés */}
+      {guides.length > 0 && (
+        <section style={{ padding: "96px 4vw 0" }}>
+          <div className="kicker" style={{ color: "#50b265", marginBottom: 18 }}>{gu.sectionLabel}</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 24 }}>
+            {guides.map((g) => (
+              <Link key={g.slug} href={`/${lang}/conseils/${g.slug}`} style={{ display: "grid", gap: 10, padding: "22px 0", borderTop: "1px solid #2c2e29", color: "#f3eee4" }}>
+                <span style={{ fontFamily: SERIF, fontSize: "clamp(20px,1.8vw,26px)", lineHeight: 1.2 }}>{g[lang].title}</span>
+                <span style={{ fontSize: 14, color: "#50b265", fontWeight: 600 }}>{gu.read}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* FAQ */}
       <section style={{ padding: "120px 4vw" }}>
