@@ -157,8 +157,33 @@ const G_CUISINE_ZAV = {
   photos: []
 };
 
+// ---------------------------------------------------------------- salle de bain recomposée
+// La photo d'avant est petite (491 px de large à l'origine) : curseurs sur 4 colonnes, pas plus grands.
+const G_SDB_COMPO = {
+  id: "salle-de-bain-recomposee",
+  title: tri("Salle de bain entièrement recomposée", "Badkamer volledig heringericht", "Bathroom completely rearranged"),
+  text: tri(
+    "La douche d'angle à rideau et le lave-linge coincé entre la douche et le lavabo ont laissé place à une autre disposition : une douche en niche, carrelée de carreaux sombres posés à la verticale et fermée par une porte coulissante à cadre doré, un meuble-vasque en bois avec miroir et appliques, un nouveau sol, et une niche séparée pour le lave-linge, raccordements prêts.",
+    "De hoekdouche met gordijn en de wasmachine tussen douche en wastafel hebben plaatsgemaakt voor een andere indeling: een douche in een nis, betegeld met donkere, verticaal geplaatste tegels en afgesloten met een schuifdeur met goudkleurig kader, een houten wastafelmeubel met spiegel en wandlampen, een nieuwe vloer en een aparte nis voor de wasmachine, met de aansluitingen klaar.",
+    "The corner shower with its curtain and the washing machine squeezed between shower and basin have given way to a new layout: a shower set in a niche, tiled with dark tiles laid vertically and closed by a sliding door with a gold-finish frame, a timber vanity unit with mirror and wall lights, new flooring, and a separate niche for the washing machine with its connections ready."
+  ),
+  ratio: "4/5",
+  thumbRatio: "4/5",
+  cols: 3,
+  sliders: [
+    sl("avant-apres", RE("sdb2-avant"), RE("sdb2-apres"), tri("Avant et après, vus depuis la porte", "Voor en na, gezien vanaf de deur", "Before and after, seen from the door")),
+    sl("pendant-apres", RE("sdb2-pendant"), RE("sdb2-apres2"), tri("La douche : carrelage posé, puis terminée", "De douche: tegels geplaatst, daarna afgewerkt", "The shower: tiles laid, then finished"), { during: true })
+  ],
+  photos: [
+    ph("sdb2-t-carrelage", tri("Pendant : carrelage posé, arrivées d'eau en attente", "Tijdens: tegels geplaatst, wateraansluitingen klaar", "During: tiles laid, water feeds waiting")),
+    ph("sdb2-t-sol", tri("Pendant : sol préparé, niche du lave-linge", "Tijdens: vloer voorbereid, nis voor de wasmachine", "During: floor prepared, washing-machine niche")),
+    ph("sdb2-t-meuble", tri("Meuble-vasque, miroir et applique", "Wastafelmeubel, spiegel en wandlamp", "Vanity unit, mirror and wall light")),
+    ph("sdb2-t-machine", tri("Niche du lave-linge, raccordements prêts", "Nis voor de wasmachine, aansluitingen klaar", "Washing-machine niche, connections ready"))
+  ]
+};
+
 // Page Réalisations : tous les chantiers, dans cet ordre.
-export const BA_GROUPS = [G_ESCALIER, G_AZ, G_MOLENBEEK, G_ELEC, G_CUISINE_ZAV];
+export const BA_GROUPS = [G_ESCALIER, G_SDB_COMPO, G_AZ, G_MOLENBEEK, G_ELEC, G_CUISINE_ZAV];
 
 // ---------------------------------------------------------------- pages de service
 const G_AZ_CUISINE = {
@@ -265,7 +290,7 @@ export const BA_SERVICE = {
   "salle-de-bain": {
     title: tri("Nos salles de bain, avant et après.", "Onze badkamers, voor en na.", "Our bathrooms, before and after."),
     replaceGallery: true,
-    groups: [G_AZ_SDB],
+    groups: [G_SDB_COMPO, G_AZ_SDB],
     othersTitle: tri("D'autres salles de bain", "Andere badkamers", "More bathrooms"),
     others: [
       { img: RE("sdb-marbre-clair"), cap: tri("Effet marbre clair : douche et lave-linge encastré", "Lichte marmerlook: douche en ingebouwde wasmachine", "Light marble look: shower and built-in washing machine") },

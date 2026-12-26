@@ -580,6 +580,7 @@ const SERVICES = [
 // ---------------------------------------------------------------- projects (only real photos)
 const PROJECTS = [
   { img: RE("esc-card"), cat: "renovation-interieure", title: tri("Hall et escalier remis à neuf", "Hal en trap vernieuwd", "Hall and staircase renewed"), place: "Brabant flamand" },
+  { img: RE("sdb2-card"), cat: "salle-de-bain", title: tri("Salle de bain recomposée, douche en niche", "Badkamer heringericht, douche in een nis", "Bathroom rearranged, shower in a niche"), place: "" },
   { img: RE("az-card"), cat: "renovation-complete", title: tri("Appartement rénové de A à Z", "Appartement gerenoveerd van A tot Z", "Apartment renovated from A to Z"), place: "Bruxelles" },
   { img: RE("mb-card"), cat: "renovation-interieure", title: tri("Appartement sous les toits", "Appartement onder het dak", "Apartment under the roof"), place: "Bruxelles" },
   { img: RE("el-zav-card"), cat: "electricite-rgie", title: tri("Maison à Zaventem : deux tableaux remplacés", "Woning in Zaventem: twee verdeelborden vervangen", "House in Zaventem: two consumer units replaced"), place: "Brabant flamand" },
