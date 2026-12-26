@@ -8,6 +8,11 @@ const UP = (n) => `/uploads/${n}.jpg`;
 // Curseur : `during` = étiquette « Pendant » à gauche au lieu de « Avant » ; tagB / tagA = étiquettes sur mesure.
 const sl = (id, before, after, view, opt = {}) => ({ id, before, after, view, ...opt });
 const ph = (img, cap) => ({ img: RE(img), cap });
+// Photo fixe à la place d'un curseur : la grande photo d'un chantier sans paire avant/après.
+const st = (id, img, view, opt = {}) => ({ id, img, view, ...opt });
+// Vidéo d'une bande `media` : <nom>.mp4 et son image de couverture <nom>-poster.jpg, sans son.
+const VD = (n) => `/uploads/realisations/${n}.mp4`;
+const vd = (name, cap) => ({ video: VD(name), poster: RE(name + "-poster"), cap });
 
 export const BA_UI = {
   fr: { photos: "Le chantier en photos", photosVideo: "Le chantier en photos et en vidéo", during: "Pendant", all: "Voir toutes les réalisations" },
@@ -71,10 +76,22 @@ const G_AZ = {
 };
 
 // ---------------------------------------------------------------- sous les toits, Molenbeek
+const MB_PLACE = tri("Molenbeek-Saint-Jean", "Sint-Jans-Molenbeek", "Molenbeek-Saint-Jean");
+const MB = {
+  sejour: sl("sejour", RE("mb-sejour-pendant"), RE("mb-sejour-apres"), tri("Séjour sous les toits", "Woonkamer onder het dak", "Living room under the roof"), { during: true }),
+  chambre: sl("chambre", RE("mb-chambre-pendant"), RE("mb-chambre-apres"), tri("Chambre et dressing", "Slaapkamer en kleerkast", "Bedroom and wardrobe"), { during: true }),
+  combles: sl("combles", RE("mb-combles-pendant"), RE("mb-combles-apres"), tri("Combles de rangement", "Bergzolder", "Storage loft"),
+    { tagB: tri("Isolation", "Isolatie", "Insulation"), tagA: tri("Plaques et plancher", "Platen en vloer", "Boards and floor") })
+};
+const MB_CAP = {
+  sejourVide: tri("Séjour terminé, encore vide", "Woonkamer klaar, nog leeg", "Living room finished, still empty"),
+  chambreMeublee: tri("Chambre meublée : le dressing", "Slaapkamer ingericht: de kleerkast", "Bedroom furnished: the wardrobe"),
+  hallEchelle: tri("Hall : l'échelle vers les combles", "Hal: de ladder naar de zolder", "Hall: the ladder to the loft")
+};
 const G_MOLENBEEK = {
   id: "sous-les-toits-molenbeek",
   title: tri("Sous les toits : séjour, chambre et combles de rangement", "Onder het dak: woonkamer, slaapkamer en bergzolder", "Under the roof: living room, bedroom and storage loft"),
-  place: tri("Molenbeek-Saint-Jean", "Sint-Jans-Molenbeek", "Molenbeek-Saint-Jean"),
+  place: MB_PLACE,
   text: tri(
     "Séjour sous la pente : plancher refait sur lambourdes, pente et muret replaqués, sol neuf et peinture. Chambre : plafond isolé et refermé avec spots encastrés, murs et sol refaits, dressing sur toute la longueur du mur. Au-dessus, les combles ont été isolés, plaqués et équipés d'un plancher pour servir de rangement, avec une échelle escamotable dans le hall.",
     "Woonkamer onder de dakhelling: vloer vernieuwd op balkjes, schuine wand en kniemuur opnieuw bekleed, nieuwe vloer en schilderwerk. Slaapkamer: plafond geïsoleerd en dichtgemaakt met inbouwspots, muren en vloer vernieuwd, kleerkast over de volledige lengte van de muur. Daarboven is de zolder geïsoleerd, met platen afgewerkt en van een vloer voorzien om als berging te dienen, met een vlizotrap in de hal.",
@@ -82,17 +99,12 @@ const G_MOLENBEEK = {
   ),
   ratio: "1/1",
   thumbRatio: "6/5",
-  sliders: [
-    sl("sejour", RE("mb-sejour-pendant"), RE("mb-sejour-apres"), tri("Séjour sous les toits", "Woonkamer onder het dak", "Living room under the roof"), { during: true }),
-    sl("chambre", RE("mb-chambre-pendant"), RE("mb-chambre-apres"), tri("Chambre et dressing", "Slaapkamer en kleerkast", "Bedroom and wardrobe"), { during: true }),
-    sl("combles", RE("mb-combles-pendant"), RE("mb-combles-apres"), tri("Combles de rangement", "Bergzolder", "Storage loft"),
-      { tagB: tri("Isolation", "Isolatie", "Insulation"), tagA: tri("Plaques et plancher", "Platen en vloer", "Boards and floor") })
-  ],
+  sliders: [MB.sejour, MB.chambre, MB.combles],
   photos: [
-    ph("mb-t-sejour-vide", tri("Séjour terminé, encore vide", "Woonkamer klaar, nog leeg", "Living room finished, still empty")),
+    ph("mb-t-sejour-vide", MB_CAP.sejourVide),
     ph("mb-t-chambre-plafond", tri("Chambre : plafond ouvert et isolé", "Slaapkamer: plafond open en geïsoleerd", "Bedroom: ceiling opened up and insulated")),
-    ph("mb-t-chambre-meublee", tri("Chambre meublée : le dressing", "Slaapkamer ingericht: de kleerkast", "Bedroom furnished: the wardrobe")),
-    ph("mb-t-hall-echelle", tri("Hall : l'échelle vers les combles", "Hal: de ladder naar de zolder", "Hall: the ladder to the loft"))
+    ph("mb-t-chambre-meublee", MB_CAP.chambreMeublee),
+    ph("mb-t-hall-echelle", MB_CAP.hallEchelle)
   ]
 };
 
@@ -174,17 +186,76 @@ const G_AZ_SDB = {
   ]
 };
 
+// Sous les toits, à Molenbeek — versions des pages de service : photos et vidéos du chantier en plus
+// (elles ne sont pas sur la page Réalisations). Vidéos découpées, sans son : public/uploads/realisations/mb-v-*.mp4.
+const MB_VID = {
+  chambrePendant: vd("mb-v-chambre-pendant", tri("Chambre, pendant : plafond ouvert et isolé", "Slaapkamer, tijdens: plafond open en geïsoleerd", "Bedroom, during: ceiling opened up and insulated")),
+  chambreApres: vd("mb-v-chambre-apres", tri("Chambre, après : peinture et sol neuf", "Slaapkamer, na: schilderwerk en nieuwe vloer", "Bedroom, after: fresh paint and new floor")),
+  cuisinePose: vd("mb-v-cuisine-pose", tri("Cuisine en cours de pose", "Keuken in opbouw", "Kitchen being fitted"))
+};
+const G_MB_CUISINE = {
+  id: "sous-les-toits-cuisine",
+  title: tri("Sous les toits, à Molenbeek : la cuisine sous pente", "Onder het dak in Molenbeek: de keuken onder de dakhelling", "Under the roof in Molenbeek: the kitchen under the slope"),
+  place: MB_PLACE,
+  text: tri(
+    "Une cuisine en L logée sous la pente du toit et sa fenêtre : meubles bas et hauts, plan de travail sombre et crédence carrelée dans le même ton.",
+    "Een L-vormige keuken onder de dakhelling en het dakraam: onder- en bovenkasten, een donker werkblad en een betegelde spatwand in dezelfde tint.",
+    "An L-shaped kitchen tucked under the roof slope and its skylight: base and wall units, a dark worktop and a tiled splashback in the same tone."
+  ),
+  ratio: "8/7",
+  sliders: [st("cuisine", RE("mb-cuisine-grand"), tri("La cuisine terminée", "De afgewerkte keuken", "The finished kitchen"))],
+  photos: [
+    ph("mb-t-cuisine-avant", tri("Avant la pose des meubles", "Voor de plaatsing van de kasten", "Before the units went in")),
+    ph("mb-t-cuisine-pose", tri("Crédence en cours de pose", "Spatwand wordt geplaatst", "Splashback going up"))
+  ],
+  video: {
+    src: MB_VID.cuisinePose.video, poster: MB_VID.cuisinePose.poster,
+    cap: tri("En vidéo : la cuisine en cours de pose", "In beeld: de keuken in opbouw", "On video: the kitchen being fitted")
+  }
+};
+const G_MB_INT = {
+  ...G_MOLENBEEK,
+  id: "sous-les-toits-interieur",
+  photos: [],
+  mediaRatio: "9/16",
+  media: [
+    ph("mb-s-sejour-pente", tri("Séjour, pendant : pente replaquée, muret mis à nu", "Woonkamer, tijdens: dakhelling opnieuw beplaat, kniemuur blootgelegd", "Living room, during: slope re-boarded, knee wall stripped back")),
+    ph("mb-s-sejour-vide", MB_CAP.sejourVide),
+    MB_VID.chambrePendant,
+    MB_VID.chambreApres,
+    ph("mb-s-chambre-meublee", MB_CAP.chambreMeublee),
+    ph("mb-s-hall-echelle", MB_CAP.hallEchelle)
+  ]
+};
+const G_MB_COMPLET = {
+  id: "sous-les-toits-complet",
+  title: tri("Appartement sous les toits, pièce par pièce", "Appartement onder het dak, kamer per kamer", "Apartment under the roof, room by room"),
+  place: MB_PLACE,
+  text: tri(
+    "Séjour, chambre, cuisine, salle de bain et combles de rangement : les pièces de cet appartement sous les toits ont été refaites une à une, du plancher du séjour à l'isolation des combles.",
+    "Woonkamer, slaapkamer, keuken, badkamer en bergzolder: de kamers van dit appartement onder het dak zijn één voor één vernieuwd, van de vloer van de woonkamer tot de isolatie van de zolder.",
+    "Living room, bedroom, kitchen, bathroom and storage loft: the rooms of this apartment under the roof were redone one by one, from the living-room floor to the loft insulation."
+  ),
+  ratio: "1/1",
+  sliders: [MB.sejour, MB.chambre],
+  photos: [],
+  mediaRatio: "9/16",
+  media: [
+    ph("mb-s-cuisine", tri("Cuisine sous la pente, terminée", "Keuken onder de dakhelling, afgewerkt", "Kitchen under the slope, finished")),
+    MB_VID.cuisinePose,
+    MB_VID.chambrePendant,
+    MB_VID.chambreApres,
+    ph("mb-s-sdb", tri("Salle de bain : marbre veiné et douche d'angle", "Badkamer: geaderd marmer en hoekdouche", "Bathroom: veined marble and corner shower")),
+    ph("mb-s-combles", tri("Combles de rangement", "Bergzolder", "Storage loft"))
+  ]
+};
+
 // `replaceGallery` : le bloc prend la place du bandeau de photos de la page de service.
 export const BA_SERVICE = {
   "cuisine": {
     title: tri("Nos cuisines, avant et après.", "Onze keukens, voor en na.", "Our kitchens, before and after."),
     replaceGallery: true,
-    groups: [G_AZ_CUISINE],
-    othersTitle: tri("D'autres cuisines", "Andere keukens", "More kitchens"),
-    others: [
-      { img: UP("apres1"), pos: "50% 62%", cap: tri("Maison à Zaventem : plafond, éclairage intégré et peinture", "Woning in Zaventem: plafond, geïntegreerde verlichting en schilderwerk", "House in Zaventem: ceiling, integrated lighting and painting") },
-      { img: RE("mb-cuisine"), cap: tri("Sous les toits, à Molenbeek : cuisine sous pente", "Onder het dak in Molenbeek: keuken onder de dakhelling", "Under the roof in Molenbeek: kitchen under the slope") }
-    ]
+    groups: [G_AZ_CUISINE, G_MB_CUISINE]
   },
   "salle-de-bain": {
     title: tri("Nos salles de bain, avant et après.", "Onze badkamers, voor en na.", "Our bathrooms, before and after."),
@@ -202,10 +273,10 @@ export const BA_SERVICE = {
   },
   "renovation-interieure": {
     title: tri("Nos rénovations intérieures, avant et après.", "Onze binnenrenovaties, voor en na.", "Our interior renovations, before and after."),
-    groups: [G_ESCALIER, G_MOLENBEEK]
+    groups: [G_ESCALIER, G_MB_INT]
   },
   "renovation-complete": {
     title: tri("Une rénovation complète, avant et après.", "Een volledige renovatie, voor en na.", "A full renovation, before and after."),
-    groups: [G_AZ]
+    groups: [G_AZ, G_MB_COMPLET]
   }
 };

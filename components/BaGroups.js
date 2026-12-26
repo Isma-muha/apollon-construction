@@ -9,15 +9,34 @@ import BeforeAfter from "@/components/BeforeAfter";
 //  - cols: 3              → curseurs sur 4 colonnes, photos à côté sur 4 ;
 //  - nombre impair        → 2 curseurs par ligne, les photos (4 au plus) ou le texte à côté du dernier ;
 //  - sinon                → 2 curseurs par ligne, photos en bande de 6 dessous.
+// Un « curseur » peut être une photo fixe ({ img } au lieu de { before, after }) : même place, sans poignée.
+// `media` : bande de 6 sous les curseurs, photos et vidéos mêlées dans l'ordre donné, toutes au format `mediaRatio`.
+
+// Vignette : photo, ou vidéo ({ video, poster }) avec ses commandes — rien ne se lance tout seul.
+function Tile({ m, title, ratio, lang }) {
+  return (
+    <figure>
+      {m.video ? (
+        <video src={m.video} poster={m.poster} controls preload="none" playsInline muted style={{ aspectRatio: ratio }} />
+      ) : (
+        <img src={m.img} alt={`${title} — ${m.cap[lang]}`} loading="lazy" style={{ aspectRatio: ratio }} />
+      )}
+      <figcaption>{m.cap[lang]}</figcaption>
+    </figure>
+  );
+}
+
 export function BaGroup({ g, lang, aa, ui }) {
   const n = g.sliders.length;
   const photos = g.photos || [];
+  const strip = g.media || [];
+  const title = g.title[lang];
   const hasMedia = photos.length > 0 || !!g.video;
   const feature = n === 1;
   const three = g.cols === 3;
   const odd = !feature && !three && n % 2 === 1;
   const sideMedia = hasMedia && (feature || three || (odd && photos.length <= 4));
-  const sideText = odd && !hasMedia && !!g.text;
+  const sideText = odd && !sideMedia && !!g.text;
   const span = feature ? 8 : three ? 4 : 6;
   const tags = (s) => ({ ...aa, before: s.tagB ? s.tagB[lang] : s.during ? ui.during : aa.before, after: s.tagA ? s.tagA[lang] : aa.after });
   const thumbRatio = g.thumbRatio || "4/5";
@@ -25,37 +44,40 @@ export function BaGroup({ g, lang, aa, ui }) {
   const media = hasMedia && (
     <>
       <p className="ba-label">{g.video ? ui.photosVideo : ui.photos}</p>
-      {photos.map((p) => (
-        <figure key={p.img}>
-          <img src={p.img} alt={`${g.title[lang]} — ${p.cap[lang]}`} loading="lazy" style={{ aspectRatio: thumbRatio }} />
-          <figcaption>{p.cap[lang]}</figcaption>
-        </figure>
-      ))}
-      {g.video && (
-        <figure>
-          <video src={g.video.src} poster={g.video.poster} controls preload="none" playsInline muted style={{ aspectRatio: thumbRatio }} />
-          <figcaption>{g.video.cap[lang]}</figcaption>
-        </figure>
-      )}
+      {photos.map((p) => <Tile key={p.img} m={p} title={title} ratio={thumbRatio} lang={lang} />)}
+      {g.video && <Tile m={{ video: g.video.src, poster: g.video.poster, cap: g.video.cap }} title={title} ratio={thumbRatio} lang={lang} />}
     </>
   );
 
   return (
     <article className="ba-group">
       <Reveal as="header" className="ba-head">
-        <h3>{g.title[lang]}</h3>
+        <h3>{title}</h3>
         {g.place && <p className="ba-place">{g.place[lang]}</p>}
         {g.text && !sideText && <p className="ba-text">{g.text[lang]}</p>}
       </Reveal>
       <div className="ba12">
         {g.sliders.map((s) => (
           <Reveal key={s.id} className={`ba-cell ba-span-${span}`}>
-            <BeforeAfter before={s.before} after={s.after} labels={tags(s)} view={s.view[lang]} ratio={s.ratio || g.ratio} />
+            {s.img ? (
+              <figure className="ba-still">
+                <img src={s.img} alt={`${title} — ${s.view[lang]}`} loading="lazy" style={{ aspectRatio: s.ratio || g.ratio }} />
+                <figcaption>{s.view[lang]}</figcaption>
+              </figure>
+            ) : (
+              <BeforeAfter before={s.before} after={s.after} labels={tags(s)} view={s.view[lang]} ratio={s.ratio || g.ratio} />
+            )}
           </Reveal>
         ))}
         {sideMedia && <Reveal className={`ba-cell ba-span-${feature || three ? 4 : 6} ba-media ba-media-2`}>{media}</Reveal>}
         {hasMedia && !sideMedia && <Reveal className="ba-cell ba-span-12 ba-media ba-media-6">{media}</Reveal>}
         {sideText && <Reveal as="p" className="ba-cell ba-span-6 ba-sidetext">{g.text[lang]}</Reveal>}
+        {strip.length > 0 && (
+          <Reveal className="ba-cell ba-span-12 ba-media ba-media-6">
+            <p className="ba-label">{strip.some((m) => m.video) ? ui.photosVideo : ui.photos}</p>
+            {strip.map((m) => <Tile key={m.video || m.img} m={m} title={title} ratio={g.mediaRatio || thumbRatio} lang={lang} />)}
+          </Reveal>
+        )}
       </div>
     </article>
   );
