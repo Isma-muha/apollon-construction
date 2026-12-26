@@ -4,6 +4,7 @@
 import { SEO as SEO_OVERRIDE } from "./_seo_override.mjs";
 import { PRIMES_2026, PRIMES_UPDATED } from "./_primes2026.mjs";
 import { GUIDES, GUIDES_UI, GUIDES_UPDATED } from "./_guides.mjs";
+import { BA_UI, BA_GROUPS, BA_SERVICE } from "./_realisations.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,6 +18,7 @@ const per = (fn) => Object.fromEntries(LANGS.map((l) => [l, fn(l)]));
 
 const IMG = (n) => `/images/${n}.jpg`;
 const UP = (n) => `/uploads/${n}.jpg`;
+const RE = (n) => `/uploads/realisations/${n}.jpg`;
 
 // ---------------------------------------------------------------- global texts
 const T = per((l) => {
@@ -558,7 +560,7 @@ const S_ENERGY = per((l) => {
 const SERVICES = [
   { id: "renovation-interieure", focus: "core", primes: false, img: IMG("chantier-renovation"), gallery: [IMG("chantier-renovation"), IMG("humidite-04-enduit"), UP("apres1")], c: S_RENO, related: ["salle-de-bain", "electricite-rgie", "renovation-complete"] },
   { id: "salle-de-bain", focus: "core", primes: false, img: IMG("chantier-sdb-1"), gallery: [IMG("chantier-sdb-1"), IMG("chantier-sdb-2")], c: S_SDB, related: ["electricite-rgie", "renovation-interieure", "cuisine"] },
-  { id: "electricite-rgie", focus: "core", primes: false, img: UP("avant6"), gallery: [], c: S_ELEC, related: ["salle-de-bain", "renovation-interieure", "energie"] },
+  { id: "electricite-rgie", focus: "core", primes: false, img: RE("el-hero"), gallery: [], c: S_ELEC, related: ["salle-de-bain", "renovation-interieure", "energie"] },
   { id: "cuisine", focus: "core", primes: false, img: UP("apres3"), gallery: [UP("apres4"), IMG("chantier-cuisine"), UP("apres1")], c: S_CUISINE, related: ["renovation-interieure", "electricite-rgie", "salle-de-bain"] },
   { id: "renovation-complete", focus: "core", primes: false, img: UP("avant5"), gallery: [UP("apres1"), IMG("chantier-renovation")], c: S_COMPLETE, related: ["renovation-interieure", "salle-de-bain", "cuisine"] },
   { id: "isolation-facade", focus: "secondary", primes: true, img: IMG("ite-chantier"), gallery: [IMG("chantier-facade-1"), IMG("chantier-facade-2"), IMG("chantier-ardoise-1")], c: S_ISO, related: ["toiture", "energie", "renovation-complete"] },
@@ -577,9 +579,14 @@ const SERVICES = [
 
 // ---------------------------------------------------------------- projects (only real photos)
 const PROJECTS = [
+  { img: RE("esc-card"), cat: "renovation-interieure", title: tri("Escalier ancien remis à neuf", "Oude trap opnieuw als nieuw", "Period staircase brought back to life"), place: "Brabant flamand" },
+  { img: RE("az-card"), cat: "renovation-complete", title: tri("Appartement rénové de A à Z", "Appartement gerenoveerd van A tot Z", "Apartment renovated from A to Z"), place: "Bruxelles" },
+  { img: RE("mb-card"), cat: "renovation-interieure", title: tri("Appartement sous les toits", "Appartement onder het dak", "Apartment under the roof"), place: "Bruxelles" },
+  { img: RE("el-zav-card"), cat: "electricite-rgie", title: tri("Maison à Zaventem : tableau neuf, quatre rangées", "Woning in Zaventem: nieuw verdeelbord, vier rijen", "House in Zaventem: new four-row consumer unit"), place: "Brabant flamand" },
+  { img: RE("el-ett-card"), cat: "electricite-rgie", title: tri("Maison à Etterbeek : tableau principal et tableau du haut", "Woning in Etterbeek: hoofdbord en bord op de verdieping", "House in Etterbeek: main board and upstairs board"), place: "Bruxelles" },
   { img: UP("apres1"), cat: "renovation-interieure", title: tri("Cuisine — plafond, éclairage et peinture", "Keuken — plafond, verlichting en schilderwerk", "Kitchen — ceiling, lighting and painting"), place: "Brabant flamand" },
   { img: IMG("chantier-sdb-1"), cat: "salle-de-bain", title: tri("Salle de bain, finitions dorées", "Badkamer met gouden afwerking", "Bathroom with brass finishes"), place: "Bruxelles" },
-  { img: IMG("chantier-sdb-2"), cat: "salle-de-bain", title: tri("Douche à l'italienne et meuble-vasque", "Inloopdouche en badkamermeubel", "Walk-in shower and vanity unit"), place: "Bruxelles" },
+  { img: RE("sdb-marbre-clair"), cat: "salle-de-bain", title: tri("Salle de bain, effet marbre clair", "Badkamer in lichte marmerlook", "Bathroom in light marble look"), place: "" },
   { img: IMG("chantier-cuisine"), cat: "cuisine", title: tri("Cuisine équipée sur mesure", "Keuken op maat", "Bespoke fitted kitchen"), place: "Bruxelles" },
   { img: IMG("humidite-02-diagnostic"), cat: "renovation-interieure", title: tri("Mur humide : enduit retiré, séché, réenduit", "Vochtige muur: pleister verwijderd, gedroogd, opnieuw gepleisterd", "Damp wall: stripped, dried, re-plastered"), place: "Bruxelles" },
   { img: IMG("chantier-renovation"), cat: "renovation-complete", title: tri("Rénovation intérieure et peinture", "Binnenrenovatie en schilderwerk", "Interior renovation and painting"), place: "Bruxelles" },
@@ -793,6 +800,9 @@ export const T = ${JSON.stringify(T, null, 1)};
 export const AA = ${JSON.stringify(AA, null, 1)};
 export const CASES = ${JSON.stringify(CASES)};
 export const VIDEOS = ${JSON.stringify(VIDEOS, null, 1)};
+export const BA_UI = ${JSON.stringify(BA_UI, null, 1)};
+export const BA_GROUPS = ${JSON.stringify(BA_GROUPS, null, 1)};
+export const BA_SERVICE = ${JSON.stringify(BA_SERVICE, null, 1)};
 export const PRIMES = ${JSON.stringify(PRIMES, null, 1)};
 export const PRIMES_UPDATED = ${JSON.stringify(PRIMES_UPDATED)};
 export const GUIDES = ${JSON.stringify(GUIDES, null, 1)};

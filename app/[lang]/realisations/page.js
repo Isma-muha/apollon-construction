@@ -3,9 +3,9 @@ import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import RealisationsGrid from "@/components/RealisationsGrid";
-import BeforeAfter from "@/components/BeforeAfter";
+import BaGroups from "@/components/BaGroups";
 import { CtaBlock, Zones } from "@/components/Blocks";
-import { T, AA, SERVICES, PROJECTS, CASES, VIDEOS, localizeProject, LANGS, SITE_URL } from "@/lib/site-data";
+import { T, AA, BA_UI, BA_GROUPS, SERVICES, PROJECTS, VIDEOS, localizeProject, LANGS, SITE_URL } from "@/lib/site-data";
 import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 
 const SERIF = "'Libre Caslon Text',serif";
@@ -24,7 +24,6 @@ export default function RealisationsPage({ params }) {
   const aa = AA[lang];
   const P = PROJECTS.map((p, i) => localizeProject(p, lang, i));
   const cats = SERVICES.filter((s) => PROJECTS.some((p) => p.cat === s.id)).map((s) => ({ id: s.id, label: s.name[lang] }));
-  const views = [aa.view1, aa.view2, aa.view3];
 
   return (
     <div className="pg pg-light">
@@ -52,15 +51,8 @@ export default function RealisationsPage({ params }) {
           </div>
           <span style={{ fontSize: 13, color: "#8f887a", letterSpacing: "0.1em" }}>{aa.hint}</span>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))", gap: 24 }}>
-          {CASES.map((c, i) => (
-            <Reveal key={i}><BeforeAfter before={c.before} after={c.after} labels={aa} view={views[i]} /></Reveal>
-          ))}
-        </div>
-        <Reveal style={{ marginTop: 28, maxWidth: "70ch" }}>
-          <div style={{ fontSize: 13, letterSpacing: "0.08em", color: "#8f887a" }}>{aa.caseTitle}</div>
-          <p style={{ color: "#b8b1a3", fontSize: 14, lineHeight: 1.65, margin: "6px 0 0" }}>{aa.caseText}</p>
-        </Reveal>
+        {/* Un bloc par chantier : curseurs avant/après en grand, puis les photos du chantier en petit. */}
+        <BaGroups groups={BA_GROUPS} lang={lang} aa={aa} ui={BA_UI[lang]} />
         <div style={{ marginTop: 96, paddingTop: 56, borderTop: "1px solid #2c2e29" }}>
           <Reveal>
             <div className="kicker" style={{ color: "#50b265", marginBottom: 12 }}>{aa.videos}</div>

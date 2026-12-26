@@ -17,7 +17,7 @@ export default function RealisationsGrid({ projects, categories, allLabel }) {
         {projects.map((p, i) => (
           <Reveal key={i} as="figure" data-cat={p.cat} style={{ margin: 0 }} hidden={!(filter === "all" || p.cat === filter)}>
             <div className="hover-zoom" style={{ aspectRatio: "4/3", background: "#0e0f0d" }}>
-              {p.img ? <img src={p.img} alt={`${p.title} — ${p.place}`} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /> : <Ph label={p.catName} />}
+              {p.img ? <img src={p.img} alt={p.place ? `${p.title} — ${p.place}` : p.title} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /> : <Ph label={p.catName} />}
             </div>
             <figcaption style={{ marginTop: 14, display: "flex", justifyContent: "space-between", gap: 16, alignItems: "baseline" }}>
               <span style={{ fontFamily: "'Libre Caslon Text',serif", fontSize: 20, lineHeight: 1.2 }}>{p.title}</span>

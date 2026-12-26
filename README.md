@@ -23,6 +23,11 @@ npm run dev        # http://localhost:3000 → redirige vers /fr
   `tools/_extract_*.json` (contenu extrait de l'ancien site) + textes rédigés dans le script.
   Pour modifier un texte : soit directement dans `lib/site-data.js`, soit dans
   `tools/compose-data.mjs` puis relancer le script.
+- `tools/_realisations.mjs` — blocs avant/après par chantier (escalier, appartement, combles,
+  tableaux électriques…), affichés sur la page Réalisations et sur les pages de service par
+  `components/BaGroups.js` : curseurs en grand, deux par ligne, puis les photos du chantier en
+  petit. Photos dans `public/uploads/realisations/` ; celles des curseurs sont déjà recadrées au
+  format du bloc (`ratio`). Après une modification : `node tools/compose-data.mjs`.
 - `lib/seo.js` — métadonnées par page (title, description, canonical, hreflang, Open Graph)
   et données structurées JSON-LD (LocalBusiness, Service, FAQPage, BreadcrumbList).
 - `components/` — nav (`SiteNav` serveur + `SiteNavClient`), footer, blocs partagés

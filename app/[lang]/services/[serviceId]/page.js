@@ -6,7 +6,8 @@ import Reveal from "@/components/Reveal";
 import Ph from "@/components/Ph";
 import JsonLd from "@/components/JsonLd";
 import { Steps, ServiceRows, CaseStudy, Faq, Zones, Pic, PhoneButtons } from "@/components/Blocks";
-import { T, SERVICES, GUIDES, GUIDES_UI, localizeService, LANGS, SITE_URL } from "@/lib/site-data";
+import BaGroups, { BaOthers } from "@/components/BaGroups";
+import { T, AA, BA_UI, BA_SERVICE, SERVICES, GUIDES, GUIDES_UI, localizeService, LANGS, SITE_URL } from "@/lib/site-data";
 import { pageMetadata, serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo";
 
 const SERIF = "'Libre Caslon Text',serif";
@@ -32,6 +33,9 @@ export default function ServiceDetail({ params }) {
   const guides = GUIDES.filter((g) => g.related.includes(s.id));
   const gu = GUIDES_UI[lang];
   const processTitle = s.process ? { fr: "Comment ça se passe.", nl: "Hoe verloopt het.", en: "How it works." }[lang] : t.stepsTitle;
+  // Réalisations du métier : avant/après et photos de chantier (tools/_realisations.mjs).
+  const ba = BA_SERVICE[s.id];
+  const bu = BA_UI[lang];
 
   return (
     <div className="pg pg-dark">
@@ -100,8 +104,23 @@ export default function ServiceDetail({ params }) {
         </section>
       )}
 
+      {/* Réalisations : avant/après en grand, photos du chantier, autres chantiers du même métier */}
+      {ba && (
+        <section style={{ padding: "110px 4vw" }}>
+          <Reveal style={{ maxWidth: 1480, margin: "0 auto 56px" }}>
+            <span className="kicker" style={{ color: "#50b265" }}>{t.sp.galleryTitle}</span>
+            <h2 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(30px,4vw,56px)", lineHeight: 1.05, margin: "16px 0 0", letterSpacing: "-0.01em" }}>{ba.title[lang]}</h2>
+          </Reveal>
+          <BaGroups groups={ba.groups} lang={lang} aa={AA[lang]} ui={bu} />
+          <div style={{ maxWidth: 1480, margin: "72px auto 0", display: "grid", gap: 40 }}>
+            {ba.others && <BaOthers title={ba.othersTitle[lang]} items={ba.others} lang={lang} />}
+            <div><Link href={`/${lang}/realisations`} className="link-editorial" style={{ fontSize: "clamp(18px,1.6vw,22px)", color: "#f3eee4" }}>{bu.all} →</Link></div>
+          </div>
+        </section>
+      )}
+
       {/* Gallery */}
-      {s.gallery.length > 0 && (
+      {s.gallery.length > 0 && !(ba && ba.replaceGallery) && (
         <section className="flush" style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit,minmax(${s.gallery.length > 2 ? 300 : 320}px,1fr))`, gap: 2 }}>
           {s.gallery.map((g, i) => (
             <Reveal key={i} as="figure" className="hover-zoom" style={{ margin: 0, overflow: "hidden", aspectRatio: "4/3", background: "#141512" }}>

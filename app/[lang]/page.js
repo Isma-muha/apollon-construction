@@ -23,9 +23,11 @@ export default function Accueil({ params }) {
   const h = t.home;
   const services = SERVICES.map((s, i) => localizeService(s, lang, i));
   const P = PROJECTS.map((p, i) => localizeProject(p, lang, i));
-  const featured = P[0];
-  const worksA = [P[1], P[4], P[3]].map((p, k) => ({ ...p, num: String(k + 2).padStart(2, "0") }));
-  const worksB = [P[5], P[7]].map((p, k) => ({ ...p, num: String(k + 5).padStart(2, "0") }));
+  // Projets mis en avant : choisis par leur photo, pour que l'ordre de PROJECTS (page Réalisations) ne les change pas.
+  const pick = (img) => P.find((p) => p.img === img) || P[0];
+  const featured = pick("/uploads/apres1.jpg");
+  const worksA = [pick("/images/chantier-sdb-1.jpg"), pick("/images/humidite-02-diagnostic.jpg"), pick("/images/chantier-cuisine.jpg")].map((p, k) => ({ ...p, num: String(k + 2).padStart(2, "0") }));
+  const worksB = [pick("/images/chantier-renovation.jpg"), pick("/images/chantier-facade-1.jpg")].map((p, k) => ({ ...p, num: String(k + 5).padStart(2, "0") }));
   const sep = "   ◆   ";
   const marquee = services.map((s) => s.name).join(sep) + sep;
 

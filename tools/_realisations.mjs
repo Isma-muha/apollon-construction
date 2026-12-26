@@ -1,0 +1,211 @@
+// Avant / après par chantier : blocs de la page Réalisations et des pages de service.
+// Importé par tools/compose-data.mjs, qui écrit BA_UI, BA_GROUPS et BA_SERVICE dans lib/site-data.js.
+// Photos : public/uploads/realisations/ (curseurs déjà recadrés au format indiqué par `ratio`).
+const tri = (fr, nl, en) => ({ fr, nl, en });
+const RE = (n) => `/uploads/realisations/${n}.jpg`;
+const UP = (n) => `/uploads/${n}.jpg`;
+
+// Curseur : `during` = étiquette « Pendant » à gauche au lieu de « Avant » ; tagB / tagA = étiquettes sur mesure.
+const sl = (id, before, after, view, opt = {}) => ({ id, before, after, view, ...opt });
+const ph = (img, cap) => ({ img: RE(img), cap });
+
+export const BA_UI = {
+  fr: { photos: "Le chantier en photos", photosVideo: "Le chantier en photos et en vidéo", during: "Pendant", all: "Voir toutes les réalisations" },
+  nl: { photos: "De werf in beeld", photosVideo: "De werf in foto's en video", during: "Tijdens", all: "Bekijk alle realisaties" },
+  en: { photos: "The job in pictures", photosVideo: "The job in pictures and on video", during: "During", all: "See all projects" }
+};
+
+// ---------------------------------------------------------------- escalier, Zaventem
+const S_ESC = [
+  sl("hall", RE("esc-hall-avant"), RE("esc-hall-apres"), tri("Le hall et l'escalier", "De hal en de trap", "The hall and the staircase")),
+  sl("depart", RE("esc-depart-avant"), RE("esc-depart-apres"), tri("Les premières marches", "De eerste treden", "The first steps"))
+];
+const G_ESCALIER = {
+  id: "escalier-zaventem",
+  title: tri("Escalier ancien remis à neuf", "Oude trap opnieuw als nieuw", "Period staircase brought back to life"),
+  place: tri("Maison à Zaventem", "Woning in Zaventem", "House in Zaventem"),
+  text: tri(
+    "Un escalier tournant en bois dont le vernis sombre s'écaillait dès les premières marches. Les marches ont été poncées à blanc puis remises en teinte bois naturel ; contremarches, limons, rampe et balustres sont passés en noir mat. Le sol du hall a été remplacé dans la foulée.",
+    "Een houten draaitrap waarvan de donkere vernis al vanaf de eerste treden afbladderde. De treden zijn kaal geschuurd en opnieuw afgewerkt in een natuurlijke houttint; stootborden, trapbomen, leuning en spijlen kregen een matzwarte afwerking. De vloer van de hal werd meteen mee vernieuwd.",
+    "A winding timber staircase whose dark varnish was flaking from the very first steps. The treads were sanded back to bare wood and refinished in a natural wood tone; risers, strings, handrail and balusters were painted matt black. The hall floor was replaced at the same time."
+  ),
+  ratio: "4/5",
+  sliders: S_ESC,
+  photos: [
+    ph("esc-t-poteau", tri("Avant : vernis écaillé", "Voor: afgebladderde vernis", "Before: flaking varnish")),
+    ph("esc-t-protection", tri("Balustres protégés", "Spijlen afgeschermd", "Balusters masked off")),
+    ph("esc-t-poncage", tri("Marches poncées à blanc", "Treden kaal geschuurd", "Treads sanded to bare wood")),
+    ph("esc-t-limon", tri("Première marche et nouveau sol", "Eerste trede en nieuwe vloer", "First step and new floor")),
+    ph("esc-t-balustrade", tri("Rampe et balustres en noir mat", "Leuning en spijlen in matzwart", "Handrail and balusters in matt black"))
+  ]
+};
+
+// ---------------------------------------------------------------- appartement rénové de A à Z
+const AZ = {
+  sdb: sl("sdb", RE("az-sdb-avant"), RE("az-sdb-apres"), tri("Salle de bain", "Badkamer", "Bathroom")),
+  cuisine: sl("cuisine", RE("az-cuisine-avant"), RE("az-cuisine-apres"), tri("Cuisine", "Keuken", "Kitchen")),
+  couloir: sl("couloir", RE("az-couloir-pendant"), RE("az-couloir-apres"), tri("Couloir", "Gang", "Hallway"), { during: true }),
+  salon: sl("salon", RE("az-salon-pendant"), RE("az-salon-apres"), tri("Salon", "Woonkamer", "Living room"), { during: true })
+};
+const AZ_TITLE = tri("Appartement rénové de A à Z", "Appartement gerenoveerd van A tot Z", "Apartment renovated from A to Z");
+const AZ_PLACE = tri("Bruxelles", "Brussel", "Brussels");
+const G_AZ = {
+  id: "appartement-a-z",
+  title: AZ_TITLE,
+  place: AZ_PLACE,
+  text: tri(
+    "Cuisine équipée, salle de bain avec douche à la place de l'ancienne baignoire, carrelage grand format dans le couloir, sol stratifié dans le salon et les chambres, et peinture de tout l'appartement.",
+    "Ingerichte keuken, badkamer met douche in plaats van het oude bad, grootformaattegels in de gang, laminaat in de woonkamer en de slaapkamers, en schilderwerk in het hele appartement.",
+    "Fitted kitchen, bathroom with a shower replacing the old bathtub, large-format tiles in the hallway, laminate flooring in the living room and bedrooms, and the whole apartment repainted."
+  ),
+  ratio: "8/7",
+  sliders: [AZ.sdb, AZ.cuisine, AZ.couloir, AZ.salon],
+  photos: [
+    ph("az-t-sdb-carrelage", tri("Salle de bain : carrelage posé", "Badkamer: tegels geplaatst", "Bathroom: tiles laid")),
+    ph("az-t-cuisine-nu", tri("Cuisine : mise à nu", "Keuken: gestript", "Kitchen: stripped out")),
+    ph("az-t-cuisine-fenetre", tri("Cuisine : côté fenêtre", "Keuken: raamzijde", "Kitchen: window side")),
+    ph("az-t-couloir-dalles", tri("Couloir : premières dalles", "Gang: de eerste tegels", "Hallway: first tiles down")),
+    ph("az-t-couloir-peinture", tri("Couloir : peinture en cours", "Gang: schilderwerk bezig", "Hallway: painting in progress")),
+    ph("az-t-entree", tri("Entrée : deux teintes", "Inkom: twee tinten", "Entrance: two tones"))
+  ]
+};
+
+// ---------------------------------------------------------------- sous les toits, Molenbeek
+const G_MOLENBEEK = {
+  id: "sous-les-toits-molenbeek",
+  title: tri("Sous les toits : séjour, chambre et combles de rangement", "Onder het dak: woonkamer, slaapkamer en bergzolder", "Under the roof: living room, bedroom and storage loft"),
+  place: tri("Molenbeek-Saint-Jean", "Sint-Jans-Molenbeek", "Molenbeek-Saint-Jean"),
+  text: tri(
+    "Séjour sous la pente : plancher refait sur lambourdes, pente et muret replaqués, sol neuf et peinture. Chambre : plafond isolé et refermé avec spots encastrés, murs et sol refaits, dressing sur toute la longueur du mur. Au-dessus, les combles ont été isolés, plaqués et équipés d'un plancher pour servir de rangement, avec une échelle escamotable dans le hall.",
+    "Woonkamer onder de dakhelling: vloer vernieuwd op balkjes, schuine wand en kniemuur opnieuw bekleed, nieuwe vloer en schilderwerk. Slaapkamer: plafond geïsoleerd en dichtgemaakt met inbouwspots, muren en vloer vernieuwd, kleerkast over de volledige lengte van de muur. Daarboven is de zolder geïsoleerd, met platen afgewerkt en van een vloer voorzien om als berging te dienen, met een vlizotrap in de hal.",
+    "Living room under the slope: floor rebuilt on battens, sloping wall and knee wall re-boarded, new flooring and paint. Bedroom: ceiling insulated and closed up with recessed spotlights, walls and floor redone, wardrobe along the full length of the wall. Above, the loft was insulated, boarded and given a floor to serve as storage, with a fold-away ladder in the hall."
+  ),
+  ratio: "1/1",
+  thumbRatio: "6/5",
+  sliders: [
+    sl("sejour", RE("mb-sejour-pendant"), RE("mb-sejour-apres"), tri("Séjour sous les toits", "Woonkamer onder het dak", "Living room under the roof"), { during: true }),
+    sl("chambre", RE("mb-chambre-pendant"), RE("mb-chambre-apres"), tri("Chambre et dressing", "Slaapkamer en kleerkast", "Bedroom and wardrobe"), { during: true }),
+    sl("combles", RE("mb-combles-pendant"), RE("mb-combles-apres"), tri("Combles de rangement", "Bergzolder", "Storage loft"),
+      { tagB: tri("Isolation", "Isolatie", "Insulation"), tagA: tri("Plaques et plancher", "Platen en vloer", "Boards and floor") })
+  ],
+  photos: [
+    ph("mb-t-sejour-vide", tri("Séjour terminé, encore vide", "Woonkamer klaar, nog leeg", "Living room finished, still empty")),
+    ph("mb-t-chambre-plafond", tri("Chambre : plafond ouvert et isolé", "Slaapkamer: plafond open en geïsoleerd", "Bedroom: ceiling opened up and insulated")),
+    ph("mb-t-chambre-meublee", tri("Chambre meublée : le dressing", "Slaapkamer ingericht: de kleerkast", "Bedroom furnished: the wardrobe")),
+    ph("mb-t-hall-echelle", tri("Hall : l'échelle vers les combles", "Hal: de ladder naar de zolder", "Hall: the ladder to the loft"))
+  ]
+};
+
+// ---------------------------------------------------------------- électricité, Zaventem et Etterbeek
+const G_ELEC = {
+  id: "tableaux-electriques",
+  title: tri("Électricité : trois tableaux refaits, dans deux maisons", "Elektriciteit: drie verdeelborden vernieuwd, in twee woningen", "Electrics: three consumer units replaced, in two houses"),
+  place: tri("Zaventem et Etterbeek", "Zaventem en Etterbeek", "Zaventem and Etterbeek"),
+  text: tri(
+    "À Zaventem, un ancien tableau ouvert, avec des fils en attente dans le mur, laisse place à un tableau de quatre rangées dont chaque circuit est repéré. À Etterbeek, dans une autre maison, deux tableaux sont refaits : le tableau principal, où des disjoncteurs compacts tiennent en deux rangées dans leur caisson, et le tableau du haut, qui regroupe les circuits d'une partie de la maison.",
+    "In Zaventem maakt een oud, open verdeelbord met losse draden in de muur plaats voor een bord van vier rijen waarop elke kring gemarkeerd is. In Etterbeek, in een andere woning, zijn twee borden vernieuwd: het hoofdbord, waar compacte automaten in twee rijen in hun kast passen, en het bord op de verdieping, dat de kringen van een deel van de woning groepeert.",
+    "In Zaventem, an old open board with loose wires waiting in the wall gives way to a four-row consumer unit with every circuit labelled. In Etterbeek, in another house, two boards were replaced: the main board, where compact breakers fit in two rows inside their casing, and the upstairs board, which groups the circuits for part of the house."
+  ),
+  ratio: "4/5",
+  thumbRatio: "1/1",
+  cols: 3,
+  sliders: [
+    sl("zaventem", RE("el-zav-avant"), RE("el-zav-apres"), tri("Zaventem : tableau de quatre rangées", "Zaventem: verdeelbord met vier rijen", "Zaventem: four-row consumer unit")),
+    sl("etterbeek", RE("el-ett-avant"), RE("el-ett-apres"), tri("Etterbeek : tableau principal", "Etterbeek: hoofdbord", "Etterbeek: main board"))
+  ],
+  photos: [
+    ph("el-t-zav-cablage", tri("Zaventem : le câblage, capot retiré", "Zaventem: de bedrading, zonder afdekkap", "Zaventem: the wiring, cover removed")),
+    ph("el-t-ett-cablage", tri("Etterbeek : le câblage du tableau principal", "Etterbeek: de bedrading van het hoofdbord", "Etterbeek: wiring of the main board")),
+    ph("el-t-haut-avant", tri("Etterbeek, tableau du haut : avant", "Etterbeek, bord op de verdieping: voor", "Etterbeek, upstairs board: before")),
+    ph("el-t-haut-nouveau", tri("Etterbeek, tableau du haut : le nouveau, en cours de pose", "Etterbeek, bord op de verdieping: het nieuwe, in opbouw", "Etterbeek, upstairs board: the new one, being fitted"))
+  ]
+};
+
+// ---------------------------------------------------------------- cuisine de Zaventem (bloc déjà en ligne)
+const G_CUISINE_ZAV = {
+  id: "cuisine-zaventem",
+  title: tri("Cuisine — plafond, éclairage et peinture", "Keuken — plafond, verlichting en schilderwerk", "Kitchen — ceiling, lighting and painting"),
+  place: tri("Maison à Zaventem", "Woning in Zaventem", "House in Zaventem"),
+  text: tri(
+    "Nouveau plafond avec caisson lumineux intégré, spots encastrés, corniches, climatisation encastrée et mise en peinture complète des murs. Mobilier et plans de travail protégés du premier au dernier jour.",
+    "Nieuw plafond met geïntegreerde lichtkoof, inbouwspots, sierlijsten, ingebouwde airco en volledig schilderwerk van de muren. Meubels en werkbladen beschermd van de eerste tot de laatste dag.",
+    "New ceiling with integrated light box, recessed spots, cornices, built-in air conditioning and full repainting of the walls. Units and worktops protected from the first day to the last."
+  ),
+  ratio: "4/3",
+  sliders: [
+    sl("fenetre", UP("avant3"), UP("apres1"), tri("Vue vers la fenêtre", "Zicht naar het raam", "View towards the window")),
+    sl("fond", UP("avant2"), UP("apres2"), tri("Vue vers le mur de fond", "Zicht naar de achterwand", "View towards the back wall")),
+    sl("porte", UP("avant4"), UP("apres3"), tri("Vue depuis la porte", "Zicht vanaf de deur", "View from the door"))
+  ],
+  photos: []
+};
+
+// Page Réalisations : tous les chantiers, dans cet ordre.
+export const BA_GROUPS = [G_ESCALIER, G_AZ, G_MOLENBEEK, G_ELEC, G_CUISINE_ZAV];
+
+// ---------------------------------------------------------------- pages de service
+const G_AZ_CUISINE = {
+  id: "a-z-cuisine",
+  title: tri("Appartement rénové de A à Z : la cuisine", "Appartement gerenoveerd van A tot Z: de keuken", "Apartment renovated from A to Z: the kitchen"),
+  place: AZ_PLACE,
+  ratio: "8/7",
+  sliders: [{ ...AZ.cuisine, view: tri("Avant et après : glissez pour comparer", "Voor en na: schuif om te vergelijken", "Before and after: drag to compare") }],
+  photos: [
+    ph("az-t-cuisine-nu", tri("Mise à nu, avant la pose", "Gestript, voor de plaatsing", "Stripped out, before fitting")),
+    ph("az-t-cuisine-fenetre", tri("Côté fenêtre : colonnes et four", "Raamzijde: kolomkasten en oven", "Window side: tall units and oven")),
+    ph("az-t-cuisine-evier", tri("Évier, plan de travail et crédence", "Spoelbak, werkblad en spatwand", "Sink, worktop and splashback"))
+  ],
+  video: {
+    src: "/uploads/realisations/az-cuisine.mp4", poster: RE("az-cuisine-poster"),
+    cap: tri("En vidéo : la cuisine terminée", "In beeld: de afgewerkte keuken", "On video: the finished kitchen")
+  }
+};
+const G_AZ_SDB = {
+  id: "a-z-salle-de-bain",
+  title: tri("Appartement rénové de A à Z : la salle de bain", "Appartement gerenoveerd van A tot Z: de badkamer", "Apartment renovated from A to Z: the bathroom"),
+  place: AZ_PLACE,
+  ratio: "8/7",
+  sliders: [{ ...AZ.sdb, view: tri("Avant et après : la baignoire laisse place à la douche", "Voor en na: het bad maakt plaats voor de douche", "Before and after: the bathtub gives way to the shower") }],
+  photos: [
+    ph("az-t-sdb-mural", tri("Pose du carrelage mural", "Plaatsing van de wandtegels", "Wall tiles going up")),
+    ph("az-t-sdb-carrelage", tri("Carrelage posé, receveur protégé", "Tegels geplaatst, douchebak afgeschermd", "Tiles laid, shower tray protected")),
+    ph("az-t-sdb-porte", tri("Terminée, vue depuis le couloir", "Afgewerkt, gezien vanuit de gang", "Finished, seen from the hallway")),
+    ph("az-t-sdb-douche", tri("Douche et meuble-vasque", "Douche en badkamermeubel", "Shower and vanity unit"))
+  ]
+};
+
+// `replaceGallery` : le bloc prend la place du bandeau de photos de la page de service.
+export const BA_SERVICE = {
+  "cuisine": {
+    title: tri("Nos cuisines, avant et après.", "Onze keukens, voor en na.", "Our kitchens, before and after."),
+    replaceGallery: true,
+    groups: [G_AZ_CUISINE],
+    othersTitle: tri("D'autres cuisines", "Andere keukens", "More kitchens"),
+    others: [
+      { img: UP("apres1"), pos: "50% 62%", cap: tri("Maison à Zaventem : plafond, éclairage intégré et peinture", "Woning in Zaventem: plafond, geïntegreerde verlichting en schilderwerk", "House in Zaventem: ceiling, integrated lighting and painting") },
+      { img: RE("mb-cuisine"), cap: tri("Sous les toits, à Molenbeek : cuisine sous pente", "Onder het dak in Molenbeek: keuken onder de dakhelling", "Under the roof in Molenbeek: kitchen under the slope") }
+    ]
+  },
+  "salle-de-bain": {
+    title: tri("Nos salles de bain, avant et après.", "Onze badkamers, voor en na.", "Our bathrooms, before and after."),
+    replaceGallery: true,
+    groups: [G_AZ_SDB],
+    othersTitle: tri("D'autres salles de bain", "Andere badkamers", "More bathrooms"),
+    others: [
+      { img: RE("sdb-marbre-clair"), cap: tri("Effet marbre clair : douche et lave-linge encastré", "Lichte marmerlook: douche en ingebouwde wasmachine", "Light marble look: shower and built-in washing machine") },
+      { img: RE("mb-sdb"), cap: tri("Sous les toits, à Molenbeek : marbre veiné et douche d'angle", "Onder het dak in Molenbeek: geaderd marmer en hoekdouche", "Under the roof in Molenbeek: veined marble and corner shower") }
+    ]
+  },
+  "electricite-rgie": {
+    title: tri("Nos tableaux électriques, avant et après.", "Onze verdeelborden, voor en na.", "Our consumer units, before and after."),
+    groups: [G_ELEC]
+  },
+  "renovation-interieure": {
+    title: tri("Nos rénovations intérieures, avant et après.", "Onze binnenrenovaties, voor en na.", "Our interior renovations, before and after."),
+    groups: [G_ESCALIER, G_MOLENBEEK]
+  },
+  "renovation-complete": {
+    title: tri("Une rénovation complète, avant et après.", "Een volledige renovatie, voor en na.", "A full renovation, before and after."),
+    groups: [G_AZ]
+  }
+};
