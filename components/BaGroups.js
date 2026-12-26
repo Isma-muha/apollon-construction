@@ -10,6 +10,7 @@ import BeforeAfter from "@/components/BeforeAfter";
 //  - nombre impair        → 2 curseurs par ligne, les photos (4 au plus) ou le texte à côté du dernier ;
 //  - sinon                → 2 curseurs par ligne, photos en bande de 6 dessous.
 // Un « curseur » peut être une photo fixe ({ img } au lieu de { before, after }) : même place, sans poignée.
+// `span` sur un curseur (4, 6, 8) : sa largeur en colonnes, pour mettre un curseur large à côté d'un curseur en hauteur.
 // `media` : bande de 6 sous les curseurs, photos et vidéos mêlées dans l'ordre donné, toutes au format `mediaRatio`.
 
 // Vignette : photo, ou vidéo ({ video, poster }) avec ses commandes — rien ne se lance tout seul.
@@ -58,7 +59,7 @@ export function BaGroup({ g, lang, aa, ui }) {
       </Reveal>
       <div className="ba12">
         {g.sliders.map((s) => (
-          <Reveal key={s.id} className={`ba-cell ba-span-${span}`}>
+          <Reveal key={s.id} className={`ba-cell ba-span-${s.span || span}`}>
             {s.img ? (
               <figure className="ba-still">
                 <img src={s.img} alt={`${title} — ${s.view[lang]}`} loading="lazy" style={{ aspectRatio: s.ratio || g.ratio }} />

@@ -579,10 +579,10 @@ const SERVICES = [
 
 // ---------------------------------------------------------------- projects (only real photos)
 const PROJECTS = [
-  { img: RE("esc-card"), cat: "renovation-interieure", title: tri("Escalier ancien remis à neuf", "Oude trap opnieuw als nieuw", "Period staircase brought back to life"), place: "Brabant flamand" },
+  { img: RE("esc-card"), cat: "renovation-interieure", title: tri("Hall et escalier remis à neuf", "Hal en trap vernieuwd", "Hall and staircase renewed"), place: "Brabant flamand" },
   { img: RE("az-card"), cat: "renovation-complete", title: tri("Appartement rénové de A à Z", "Appartement gerenoveerd van A tot Z", "Apartment renovated from A to Z"), place: "Bruxelles" },
   { img: RE("mb-card"), cat: "renovation-interieure", title: tri("Appartement sous les toits", "Appartement onder het dak", "Apartment under the roof"), place: "Bruxelles" },
-  { img: RE("el-zav-card"), cat: "electricite-rgie", title: tri("Maison à Zaventem : tableau neuf, quatre rangées", "Woning in Zaventem: nieuw verdeelbord, vier rijen", "House in Zaventem: new four-row consumer unit"), place: "Brabant flamand" },
+  { img: RE("el-zav-card"), cat: "electricite-rgie", title: tri("Maison à Zaventem : deux tableaux remplacés", "Woning in Zaventem: twee verdeelborden vervangen", "House in Zaventem: two consumer units replaced"), place: "Brabant flamand" },
   { img: RE("el-ett-card"), cat: "electricite-rgie", title: tri("Maison à Etterbeek : tableau principal et tableau du haut", "Woning in Etterbeek: hoofdbord en bord op de verdieping", "House in Etterbeek: main board and upstairs board"), place: "Bruxelles" },
   { img: UP("apres1"), cat: "renovation-interieure", title: tri("Cuisine — plafond, éclairage et peinture", "Keuken — plafond, verlichting en schilderwerk", "Kitchen — ceiling, lighting and painting"), place: "Brabant flamand" },
   { img: IMG("chantier-sdb-1"), cat: "salle-de-bain", title: tri("Salle de bain, finitions dorées", "Badkamer met gouden afwerking", "Bathroom with brass finishes"), place: "Bruxelles" },

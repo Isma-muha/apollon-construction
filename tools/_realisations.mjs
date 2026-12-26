@@ -27,21 +27,22 @@ const S_ESC = [
 ];
 const G_ESCALIER = {
   id: "escalier-zaventem",
-  title: tri("Escalier ancien remis à neuf", "Oude trap opnieuw als nieuw", "Period staircase brought back to life"),
+  title: tri("Hall et escalier remis à neuf, sur deux niveaux", "Hal en trap vernieuwd, over twee verdiepingen", "Hall and staircase renewed, over two storeys"),
   place: tri("Maison à Zaventem", "Woning in Zaventem", "House in Zaventem"),
   text: tri(
-    "Un escalier tournant en bois dont le vernis sombre s'écaillait dès les premières marches. Les marches ont été poncées à blanc puis remises en teinte bois naturel ; contremarches, limons, rampe et balustres sont passés en noir mat. Le sol du hall a été remplacé dans la foulée.",
-    "Een houten draaitrap waarvan de donkere vernis al vanaf de eerste treden afbladderde. De treden zijn kaal geschuurd en opnieuw afgewerkt in een natuurlijke houttint; stootborden, trapbomen, leuning en spijlen kregen een matzwarte afwerking. De vloer van de hal werd meteen mee vernieuwd.",
-    "A winding timber staircase whose dark varnish was flaking from the very first steps. The treads were sanded back to bare wood and refinished in a natural wood tone; risers, strings, handrail and balusters were painted matt black. The hall floor was replaced at the same time."
+    "Un hall ouvert sur deux niveaux, où tout a été repris : murs refaits depuis un échafaudage monté dans la cage d'escalier, nouveau sol, suspension en cascade au-dessus de l'entrée. L'escalier tournant, dont le vernis sombre s'écaillait dès les premières marches, a été poncé à blanc puis remis en teinte bois naturel ; contremarches, limons, rampe et balustres sont passés en noir mat.",
+    "Een hal die over twee verdiepingen open is en waar alles is aangepakt: muren vernieuwd vanop een stelling in het trappenhuis, een nieuwe vloer en een trapsgewijze hanglamp boven de inkom. De houten draaitrap, waarvan de donkere vernis al vanaf de eerste treden afbladderde, is kaal geschuurd en opnieuw afgewerkt in een natuurlijke houttint; stootborden, trapbomen, leuning en spijlen kregen een matzwarte afwerking.",
+    "A hall open over two storeys, where everything was redone: walls renewed from a scaffold set up in the stairwell, new flooring and a cascading pendant light above the entrance. The winding timber staircase, whose dark varnish was flaking from the very first steps, was sanded back to bare wood and refinished in a natural wood tone; risers, strings, handrail and balusters were painted matt black."
   ),
   ratio: "4/5",
   sliders: S_ESC,
   photos: [
     ph("esc-t-poteau", tri("Avant : vernis écaillé", "Voor: afgebladderde vernis", "Before: flaking varnish")),
-    ph("esc-t-protection", tri("Balustres protégés", "Spijlen afgeschermd", "Balusters masked off")),
+    ph("esc-t-echafaudage", tri("Pendant : échafaudage pour les murs", "Tijdens: stelling voor de muren", "During: scaffold for the walls")),
     ph("esc-t-poncage", tri("Marches poncées à blanc", "Treden kaal geschuurd", "Treads sanded to bare wood")),
     ph("esc-t-limon", tri("Première marche et nouveau sol", "Eerste trede en nieuwe vloer", "First step and new floor")),
-    ph("esc-t-balustrade", tri("Rampe et balustres en noir mat", "Leuning en spijlen in matzwart", "Handrail and balusters in matt black"))
+    ph("esc-t-palier", tri("Depuis le palier : rampe et suspension", "Vanop de overloop: leuning en hanglamp", "From the landing: handrail and pendant light")),
+    ph("esc-t-porte", tri("Le hall vu depuis la porte d'entrée", "De hal gezien vanaf de voordeur", "The hall seen from the front door"))
   ]
 };
 
@@ -111,21 +112,25 @@ const G_MOLENBEEK = {
 // ---------------------------------------------------------------- électricité, Zaventem et Etterbeek
 const G_ELEC = {
   id: "tableaux-electriques",
-  title: tri("Électricité : trois tableaux refaits, dans deux maisons", "Elektriciteit: drie verdeelborden vernieuwd, in twee woningen", "Electrics: three consumer units replaced, in two houses"),
+  title: tri("Électricité : quatre tableaux refaits, dans deux maisons", "Elektriciteit: vier verdeelborden vernieuwd, in twee woningen", "Electrics: four consumer units replaced, in two houses"),
   place: tri("Zaventem et Etterbeek", "Zaventem en Etterbeek", "Zaventem and Etterbeek"),
   text: tri(
-    "À Zaventem, un ancien tableau ouvert, avec des fils en attente dans le mur, laisse place à un tableau de quatre rangées dont chaque circuit est repéré. À Etterbeek, dans une autre maison, deux tableaux sont refaits : le tableau principal, où des disjoncteurs compacts tiennent en deux rangées dans leur caisson, et le tableau du haut, qui regroupe les circuits d'une partie de la maison.",
-    "In Zaventem maakt een oud, open verdeelbord met losse draden in de muur plaats voor een bord van vier rijen waarop elke kring gemarkeerd is. In Etterbeek, in een andere woning, zijn twee borden vernieuwd: het hoofdbord, waar compacte automaten in twee rijen in hun kast passen, en het bord op de verdieping, dat de kringen van een deel van de woning groepeert.",
-    "In Zaventem, an old open board with loose wires waiting in the wall gives way to a four-row consumer unit with every circuit labelled. In Etterbeek, in another house, two boards were replaced: the main board, where compact breakers fit in two rows inside their casing, and the upstairs board, which groups the circuits for part of the house."
+    "À Zaventem, les deux anciens tableaux posés côte à côte laissent place à deux tableaux neufs, l'un de quatre rangées, l'autre de trois, où chaque circuit est repéré. À Etterbeek, dans une autre maison, deux tableaux sont refaits : le tableau principal, où des disjoncteurs compacts tiennent en deux rangées dans leur caisson, et le tableau du haut, qui regroupe les circuits d'une partie de la maison.",
+    "In Zaventem maken de twee oude verdeelborden die naast elkaar hingen plaats voor twee nieuwe borden, één van vier rijen en één van drie, waarop elke kring gemarkeerd is. In Etterbeek, in een andere woning, zijn twee borden vernieuwd: het hoofdbord, waar compacte automaten in twee rijen in hun kast passen, en het bord op de verdieping, dat de kringen van een deel van de woning groepeert.",
+    "In Zaventem, the two old boards that hung side by side give way to two new consumer units, one with four rows and one with three, with every circuit labelled. In Etterbeek, in another house, two boards were replaced: the main board, where compact breakers fit in two rows inside their casing, and the upstairs board, which groups the circuits for part of the house."
   ),
   ratio: "4/5",
-  thumbRatio: "1/1",
-  cols: 3,
+  thumbRatio: "4/5",
+  // Zaventem : curseur large (les deux tableaux), à la même hauteur que le curseur 4/5 d'Etterbeek à côté.
   sliders: [
-    sl("zaventem", RE("el-zav-avant"), RE("el-zav-apres"), tri("Zaventem : tableau de quatre rangées", "Zaventem: verdeelbord met vier rijen", "Zaventem: four-row consumer unit")),
-    sl("etterbeek", RE("el-ett-avant"), RE("el-ett-apres"), tri("Etterbeek : tableau principal", "Etterbeek: hoofdbord", "Etterbeek: main board"))
+    sl("zaventem", RE("el-zav2-avant"), RE("el-zav2-apres"),
+      tri("Zaventem : les deux anciens tableaux, puis les deux nouveaux (deux photos réunies)", "Zaventem: de twee oude borden, daarna de twee nieuwe (twee foto's samengevoegd)", "Zaventem: the two old boards, then the two new ones (two photos joined)"),
+      { ratio: "1500/918", span: 8 }),
+    sl("etterbeek", RE("el-ett-avant"), RE("el-ett-apres"), tri("Etterbeek : tableau principal", "Etterbeek: hoofdbord", "Etterbeek: main board"), { span: 4 })
   ],
   photos: [
+    ph("el-t-zav-quatre", tri("Zaventem : le tableau de quatre rangées", "Zaventem: het bord met vier rijen", "Zaventem: the four-row unit")),
+    ph("el-t-zav-second", tri("Zaventem : le second tableau, trois rangées", "Zaventem: het tweede bord, drie rijen", "Zaventem: the second unit, three rows")),
     ph("el-t-zav-cablage", tri("Zaventem : le câblage, capot retiré", "Zaventem: de bedrading, zonder afdekkap", "Zaventem: the wiring, cover removed")),
     ph("el-t-ett-cablage", tri("Etterbeek : le câblage du tableau principal", "Etterbeek: de bedrading van het hoofdbord", "Etterbeek: wiring of the main board")),
     ph("el-t-haut-avant", tri("Etterbeek, tableau du haut : avant", "Etterbeek, bord op de verdieping: voor", "Etterbeek, upstairs board: before")),
