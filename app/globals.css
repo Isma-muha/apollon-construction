@@ -154,7 +154,7 @@ button { font-family: "Archivo", sans-serif; }
 .ba-media img, .ba-media video { display: block; width: 100%; object-fit: cover; background: #141512; }
 .ba-media figcaption { font-size: 13px; line-height: 1.4; color: var(--txt-sec-sombre); }
 .ba-still { margin: 0; }
-.ba-still img { display: block; width: 100%; object-fit: cover; background: #141512; }
+.ba-still img, .ba-still video { display: block; width: 100%; object-fit: cover; background: #141512; }
 .ba-still figcaption { margin-top: 12px; font-size: 13px; color: #8f887a; }
 .ba-sidetext { margin: 0; align-self: center; font-family: "Libre Caslon Text", serif; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.45; color: var(--txt-sec-sombre); max-width: 34ch; }
 .ba-others { display: grid; gap: 20px; }

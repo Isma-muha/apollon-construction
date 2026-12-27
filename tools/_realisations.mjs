@@ -13,6 +13,8 @@ const st = (id, img, view, opt = {}) => ({ id, img, view, ...opt });
 // Vidéo d'une bande `media` : <nom>.mp4 et son image de couverture <nom>-poster.jpg, sans son.
 const VD = (n) => `/uploads/realisations/${n}.mp4`;
 const vd = (name, cap) => ({ video: VD(name), poster: RE(name + "-poster"), cap });
+// Vidéo à la place d'un curseur : mise en avant, à la taille des curseurs.
+const vm = (id, video, poster, view, opt = {}) => ({ id, video, poster, view, ...opt });
 
 export const BA_UI = {
   fr: { photos: "Le chantier en photos", photosVideo: "Le chantier en photos et en vidéo", during: "Pendant", all: "Voir toutes les réalisations" },
@@ -280,6 +282,31 @@ const G_MB_COMPLET = {
   ]
 };
 
+// Salle de bain effet marbre : la vidéo de la page Réalisations (VIDEOS, tools/compose-data.mjs), mise en avant
+// sur la page Salle de bain, avec un curseur et deux vignettes tirés de cette vidéo.
+const G_SDB_MARBRE = {
+  id: "salle-de-bain-marbre",
+  title: tri("Salle de bain effet marbre : avant, pendant, après", "Badkamer in marmerlook: voor, tijdens, na", "Marble-look bathroom: before, during, after"),
+  text: tri(
+    "Murs mis à nu et plomberie refaite, puis douche à l'italienne avec paroi vitrée, carrelage effet marbre du sol au plafond, meuble-vasque suspendu et sèche-serviettes.",
+    "Muren tot op de steen gestript en sanitair vernieuwd, daarna een inloopdouche met glazen wand, tegels in marmerlook van vloer tot plafond, hangend wastafelmeubel en handdoekradiator.",
+    "Walls stripped back and plumbing redone, then a walk-in shower with glass screen, marble-look tiles from floor to ceiling, wall-hung basin unit and towel radiator."
+  ),
+  ratio: "4/5",
+  thumbRatio: "4/5",
+  cols: 3,
+  sliders: [
+    vm("video", "/uploads/video-sdb.mp4", "/uploads/video-sdb-poster.jpg", tri("En vidéo : avant, pendant, après", "In beeld: voor, tijdens, na", "On video: before, during, after"), { ratio: "9/16" }),
+    sl("avant-apres", RE("sdbm-avant"), RE("sdbm-apres"), tri("Avant et après (images tirées de la vidéo)", "Voor en na (beelden uit de video)", "Before and after (stills from the video)"))
+  ],
+  photos: [
+    ph("sdbm-t-plaques", tri("Pendant : plaques hydrofuges posées", "Tijdens: vochtwerende platen geplaatst", "During: moisture-resistant boards fitted")),
+    ph("sdbm-t-primaire", tri("Pendant : murs préparés avant le carrelage", "Tijdens: muren voorbereid voor het tegelwerk", "During: walls prepared before tiling")),
+    ph("sdbm-t-apres1", tri("Après : douche, plan vasque et lave-linge", "Na: douche, wastafelblad en wasmachine", "After: shower, basin shelf and washing machine")),
+    ph("sdbm-t-apres2", tri("Après : vue depuis la porte", "Na: gezien vanaf de deur", "After: seen from the door"))
+  ]
+};
+
 // `replaceGallery` : le bloc prend la place du bandeau de photos de la page de service.
 export const BA_SERVICE = {
   "cuisine": {
@@ -290,10 +317,9 @@ export const BA_SERVICE = {
   "salle-de-bain": {
     title: tri("Nos salles de bain, avant et après.", "Onze badkamers, voor en na.", "Our bathrooms, before and after."),
     replaceGallery: true,
-    groups: [G_SDB_COMPO, G_AZ_SDB],
-    othersTitle: tri("D'autres salles de bain", "Andere badkamers", "More bathrooms"),
+    groups: [G_SDB_MARBRE, G_SDB_COMPO, G_AZ_SDB],
+    othersTitle: tri("Une autre salle de bain", "Nog een badkamer", "Another bathroom"),
     others: [
-      { img: RE("sdb-marbre-clair"), cap: tri("Effet marbre clair : douche et lave-linge encastré", "Lichte marmerlook: douche en ingebouwde wasmachine", "Light marble look: shower and built-in washing machine") },
       { img: RE("mb-sdb"), cap: tri("Sous les toits, à Molenbeek : marbre veiné et douche d'angle", "Onder het dak in Molenbeek: geaderd marmer en hoekdouche", "Under the roof in Molenbeek: veined marble and corner shower") }
     ]
   },
