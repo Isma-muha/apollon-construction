@@ -184,8 +184,40 @@ const G_SDB_COMPO = {
   ]
 };
 
+// ---------------------------------------------------------------- châssis
+// Pas de page de service « châssis » pour l'instant : le bloc est montré sur Réalisations et sur Isolation & façade.
+const G_CHASSIS = {
+  id: "chassis-imitation-bois",
+  title: tri("Châssis remplacés : imitation bois dehors, blanc dedans", "Ramen vervangen: houtlook buiten, wit binnen", "Windows replaced: wood look outside, white inside"),
+  text: tri(
+    "Dans cette maison en briques, les anciens châssis foncés ont été déposés et remplacés par des châssis neufs, avec volets roulants assortis : imitation bois côté extérieur, blanc côté pièce. La teinte se choisit avec le client.",
+    "In deze bakstenen woning zijn de oude donkere ramen uitgebroken en vervangen door nieuwe ramen met bijpassende rolluiken: houtlook aan de buitenkant, wit aan de binnenkant. De kleur wordt samen met de klant gekozen.",
+    "In this brick house, the old dark frames were taken out and replaced with new windows and matching roller shutters: wood look on the outside, white on the room side. The colour is chosen with the client."
+  ),
+  ratio: "4/5",
+  thumbRatio: "4/5",
+  // Photo de façade large, à la même hauteur que le curseur 4/5 à côté.
+  sliders: [
+    st("facade", RE("ch-facade"), tri("Côté extérieur : châssis imitation bois et volet assorti", "Buitenkant: ramen in houtlook met bijpassend rolluik", "Outside: wood-look frames and matching shutter"), { ratio: "1500/918", span: 8 }),
+    sl("angle", RE("ch-angle-avant"), RE("ch-angle-apres"),
+      tri("Dans l'angle de la pièce : les anciens châssis, puis les nouveaux posés", "In de hoek van de kamer: de oude ramen, daarna de nieuwe geplaatst", "In the corner of the room: the old frames, then the new ones fitted"),
+      { span: 4, tagA: tri("Posés", "Geplaatst", "Fitted") })
+  ],
+  photos: [
+    ph("ch-t-baie-avant", tri("Avant : l'ancienne baie", "Voor: het oude raam", "Before: the old bay")),
+    ph("ch-t-pose", tri("Pendant la pose : un ouvrant mis en place", "Tijdens de plaatsing: een raamvleugel wordt geplaatst", "During fitting: a sash going in")),
+    ph("ch-t-baie", tri("La nouvelle baie en trois parties, volet intégré", "Het nieuwe driedelige raam met ingebouwd rolluik", "The new three-part window with built-in shutter")),
+    ph("ch-t-simple", tri("Fenêtre simple, côté intérieur", "Enkel raam, binnenzijde", "Single window, room side")),
+    ph("ch-t-teinte", tri("Détail : la finition imitation bois", "Detail: de afwerking in houtlook", "Detail: the wood-look finish"))
+  ],
+  video: {
+    src: VD("ch-v-ouverture"), poster: RE("ch-v-ouverture-poster"),
+    cap: tri("En vidéo : essai d'ouverture après la pose", "In beeld: het raam getest na plaatsing", "On video: testing the opening after fitting")
+  }
+};
+
 // Page Réalisations : tous les chantiers, dans cet ordre.
-export const BA_GROUPS = [G_ESCALIER, G_SDB_COMPO, G_AZ, G_MOLENBEEK, G_ELEC, G_CUISINE_ZAV];
+export const BA_GROUPS = [G_ESCALIER, G_SDB_COMPO, G_AZ, G_MOLENBEEK, G_ELEC, G_CHASSIS, G_CUISINE_ZAV];
 
 // ---------------------------------------------------------------- pages de service
 const G_AZ_CUISINE = {
@@ -307,12 +339,23 @@ const G_SDB_MARBRE = {
   ]
 };
 
+// Autres cuisines : une photo par cuisine. Tuiles « D'autres cuisines réalisées » (page Cuisine) et cartes de la grille.
+export const CUISINES_AUTRES = [
+  { img: RE("cui-chene-marbre"), title: tri("Décor chêne et blanc, crédence effet marbre", "Eikdecor en wit, spatwand in marmerlook", "Oak finish and white, marble-look splashback") },
+  { img: RE("cui-blanche-ilot"), title: tri("Cuisine blanche à cadres, avec îlot central", "Witte kaderkeuken met kookeiland", "White framed-front kitchen with a central island") },
+  { img: RE("cui-blanc-chene"), title: tri("Cuisine en longueur, blanc et décor chêne, colonnes hautes", "Rechte keuken in wit en eikdecor, met hoge kasten", "Single-wall kitchen in white and oak finish, with tall units") },
+  { img: RE("cui-grege-angle"), title: tri("Cuisine d'angle grège, étagères noires", "Hoekkeuken in greige met zwarte open kast", "Greige corner kitchen with black open shelving") },
+  { img: RE("cui-gris-u"), title: tri("Cuisine en U sans poignées, gris mat", "Greeploze U-keuken in mat grijs", "Handleless U-shaped kitchen in matt grey") }
+];
+
 // `replaceGallery` : le bloc prend la place du bandeau de photos de la page de service.
 export const BA_SERVICE = {
   "cuisine": {
     title: tri("Nos cuisines, avant et après.", "Onze keukens, voor en na.", "Our kitchens, before and after."),
     replaceGallery: true,
-    groups: [G_AZ_CUISINE, G_MB_CUISINE]
+    groups: [G_AZ_CUISINE, G_MB_CUISINE],
+    othersTitle: tri("D'autres cuisines réalisées", "Andere gerealiseerde keukens", "More kitchens we have fitted"),
+    others: CUISINES_AUTRES.map((c) => ({ img: c.img, cap: c.title }))
   },
   "salle-de-bain": {
     title: tri("Nos salles de bain, avant et après.", "Onze badkamers, voor en na.", "Our bathrooms, before and after."),
@@ -330,6 +373,10 @@ export const BA_SERVICE = {
   "renovation-interieure": {
     title: tri("Nos rénovations intérieures, avant et après.", "Onze binnenrenovaties, voor en na.", "Our interior renovations, before and after."),
     groups: [G_ESCALIER, G_MB_INT]
+  },
+  "isolation-facade": {
+    title: tri("Nouveaux châssis : avant et après la pose.", "Nieuwe ramen: voor en na de plaatsing.", "New windows: before and after fitting."),
+    groups: [G_CHASSIS]
   },
   "renovation-complete": {
     title: tri("Une rénovation complète, avant et après.", "Een volledige renovatie, voor en na.", "A full renovation, before and after."),

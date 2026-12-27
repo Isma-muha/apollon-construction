@@ -163,6 +163,11 @@ button { font-family: "Archivo", sans-serif; }
 .ba-others figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
 .ba-others img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #141512; }
 .ba-others figcaption { font-size: 14px; line-height: 1.45; color: var(--txt-sec-sombre); }
+@media (min-width: 901px) {
+  .ba-others-lead2 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ba-others-lead2 > figure { grid-column: span 2; }
+  .ba-others-lead2 > figure:nth-child(-n+2) { grid-column: span 3; }
+}
 @media (max-width: 900px) {
   .ba-wrap { gap: 72px; }
   .ba12 > .ba-cell { grid-column: 1 / -1; }

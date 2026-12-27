@@ -4,7 +4,7 @@
 import { SEO as SEO_OVERRIDE } from "./_seo_override.mjs";
 import { PRIMES_2026, PRIMES_UPDATED } from "./_primes2026.mjs";
 import { GUIDES, GUIDES_UI, GUIDES_UPDATED } from "./_guides.mjs";
-import { BA_UI, BA_GROUPS, BA_SERVICE } from "./_realisations.mjs";
+import { BA_UI, BA_GROUPS, BA_SERVICE, CUISINES_AUTRES } from "./_realisations.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -585,6 +585,8 @@ const PROJECTS = [
   { img: RE("mb-card"), cat: "renovation-interieure", title: tri("Appartement sous les toits", "Appartement onder het dak", "Apartment under the roof"), place: "Bruxelles" },
   { img: RE("el-zav-card"), cat: "electricite-rgie", title: tri("Maison à Zaventem : deux tableaux remplacés", "Woning in Zaventem: twee verdeelborden vervangen", "House in Zaventem: two consumer units replaced"), place: "Brabant flamand" },
   { img: RE("el-ett-card"), cat: "electricite-rgie", title: tri("Maison à Etterbeek : tableau principal et tableau du haut", "Woning in Etterbeek: hoofdbord en bord op de verdieping", "House in Etterbeek: main board and upstairs board"), place: "Bruxelles" },
+  { img: RE("ch-card"), cat: "isolation-facade", title: tri("Châssis remplacés, imitation bois", "Ramen vervangen, houtlook", "Windows replaced, wood look"), place: "" },
+  ...CUISINES_AUTRES.map((c) => ({ img: c.img, cat: "cuisine", title: c.title, place: "" })),
   { img: UP("apres1"), cat: "renovation-interieure", title: tri("Cuisine — plafond, éclairage et peinture", "Keuken — plafond, verlichting en schilderwerk", "Kitchen — ceiling, lighting and painting"), place: "Brabant flamand" },
   { img: IMG("chantier-sdb-1"), cat: "salle-de-bain", title: tri("Salle de bain, finitions dorées", "Badkamer met gouden afwerking", "Bathroom with brass finishes"), place: "Bruxelles" },
   { img: RE("sdb-marbre-clair"), cat: "salle-de-bain", title: tri("Salle de bain, effet marbre clair", "Badkamer in lichte marmerlook", "Bathroom in light marble look"), place: "" },

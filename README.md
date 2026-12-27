@@ -28,6 +28,9 @@ npm run dev        # http://localhost:3000 → redirige vers /fr
   `components/BaGroups.js` : curseurs en grand, deux par ligne, puis les photos du chantier en
   petit. Photos dans `public/uploads/realisations/` ; celles des curseurs sont déjà recadrées au
   format du bloc (`ratio`). Après une modification : `node tools/compose-data.mjs`.
+  Les châssis n'ont pas de page de service : leur bloc est montré sur Réalisations et sur
+  « Isolation & façade ». `CUISINES_AUTRES` : cuisines sans paire avant/après, une photo chacune,
+  en cartes sur Réalisations et sous les blocs de la page Cuisine.
 - `lib/seo.js` — métadonnées par page (title, description, canonical, hreflang, Open Graph)
   et données structurées JSON-LD (LocalBusiness, Service, FAQPage, BreadcrumbList).
 - `components/` — nav (`SiteNav` serveur + `SiteNavClient`), footer, blocs partagés

@@ -99,11 +99,13 @@ export default function BaGroups({ groups, lang, aa, ui }) {
 }
 
 // Photos d'autres chantiers du même métier, sous les blocs avant/après d'une page de service.
+// 5, 8, 11… photos : les deux premières passent en grand (.ba-others-lead2), pour ne pas laisser de case vide.
 export function BaOthers({ title, items, lang }) {
+  const lead2 = items.length > 2 && items.length % 3 === 2;
   return (
     <Reveal className="ba-others">
       <h3>{title}</h3>
-      <div className="ba-others-grid">
+      <div className={`ba-others-grid${lead2 ? " ba-others-lead2" : ""}`}>
         {items.map((o) => (
           <figure key={o.img}>
             <div className="hover-zoom">
