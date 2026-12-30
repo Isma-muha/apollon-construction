@@ -52,6 +52,10 @@ button { font-family: "Archivo", sans-serif; }
 .btn-ivoire:hover { background: var(--vert-clair); color: var(--noir); }
 .btn-outline { border: 1px solid currentColor; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: all 0.3s; }
 .btn-outline:hover { background: var(--vert-clair); border-color: var(--vert-clair); color: var(--noir); }
+/* Les règles « .pg-dark a:hover » / « .pg-light a:hover » l'emportaient sur la couleur des boutons :
+   texte vert sur fond vert, donc invisible au survol. */
+.pg a.btn-dark:hover { color: #fff; }
+.pg a.btn-green:hover, .pg a.btn-ivoire:hover, .pg a.btn-outline:hover { color: var(--noir); }
 .link-editorial { font-family: "Libre Caslon Text", serif; border-bottom: 1px solid currentColor; padding-bottom: 4px; transition: color 0.3s ease, border-color 0.3s ease; }
 .chip { border: 1px solid rgba(14, 15, 13, 0.35); padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--txt-sec-clair); }
 .chip-dark { border: 1px solid rgba(243, 238, 228, 0.35); padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--txt-sec-sombre); }
