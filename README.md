@@ -31,6 +31,9 @@ npm run dev        # http://localhost:3000 → redirige vers /fr
   Les châssis n'ont pas de page de service : leur bloc est montré sur Réalisations et sur
   « Isolation & façade ». `CUISINES_AUTRES` : cuisines sans paire avant/après, une photo chacune,
   en cartes sur Réalisations et sous les blocs de la page Cuisine.
+- `lib/estimation-sdb.js` — **prix et textes de l'estimation salle de bain** affichée sur la page de
+  service par `components/EstimationSdb.js`. Si un prix de base change, corriger aussi la réponse
+  « Combien coûte… » de la FAQ (`tools/_extract_landings.json` et `lib/site-data.js`).
 - `lib/seo.js` — métadonnées par page (title, description, canonical, hreflang, Open Graph)
   et données structurées JSON-LD (LocalBusiness, Service, FAQPage, BreadcrumbList).
 - `components/` — nav (`SiteNav` serveur + `SiteNavClient`), footer, blocs partagés

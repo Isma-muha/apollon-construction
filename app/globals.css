@@ -345,3 +345,55 @@ button { font-family: "Archivo", sans-serif; }
 .phone-block--compact .phone-meta { display: none; }
 .phone-block--compact .phone-num-serif { font-size: 20px; }
 @media (max-width: 720px) { .phone-block--compact .phone-item:nth-child(n+2) { display: none; } }
+
+/* Estimation de prix salle de bain (components/EstimationSdb.js) */
+.est { background: var(--ivoire); color: var(--noir); padding: 110px 4vw; border-bottom: 1px solid var(--ligne-claire); scroll-margin-top: 60px; }
+.est-in { max-width: 1240px; margin: 0 auto; }
+.est h2, .est h3, .est h4 { font-family: "Libre Caslon Text", serif; font-weight: 400; margin: 0; letter-spacing: -0.01em; }
+.est-tete { display: grid; gap: 16px; max-width: 760px; margin-bottom: 40px; }
+.est-tete .kicker { color: var(--vert); font-weight: 600; }
+.est-tete h2 { font-size: clamp(32px, 4.4vw, 60px); line-height: 1.05; }
+.est-tete p { margin: 0; color: var(--txt-sec-clair); font-size: 17px; line-height: 1.7; }
+.est-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.est-carte { background: #fbf8f1; border: 1px solid var(--ligne-claire); padding: 28px; display: grid; gap: 16px; min-width: 0; scroll-margin-top: 84px; }
+.est-carte p { margin: 0; }
+.est-carte h3 { font-size: clamp(24px, 2.8vw, 36px); line-height: 1.15; }
+.est-carte h3:focus { outline: none; }
+.est-carte h4 { font-size: 21px; margin-top: 8px; }
+.est-av { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--txt-tert-clair); min-height: 44px; }
+.est-pas { display: flex; gap: 4px; flex: 1; }
+.est-pas i { height: 4px; flex: 1; background: #d9d1c0; }
+.est-pas i.on { background: var(--vert); }
+.est-lien { justify-self: start; background: none; border: 0; padding: 10px 0; min-height: 44px; color: var(--vert); font-weight: 600; font-size: 14px; cursor: pointer; }
+.est-aide { color: var(--txt-tert-clair); font-size: 14px; line-height: 1.6; }
+.est-centre { text-align: center; }
+.est-choix { display: grid; gap: 10px; }
+.est-opt { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 12px 16px; text-align: left; font-size: 16px; color: var(--noir); background: #fff; border: 1px solid #d9d1c0; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.est-opt:hover { border-color: var(--vert); }
+.est-opt[aria-pressed="true"] { border-color: var(--vert); background: #e8f2ea; box-shadow: inset 0 0 0 1px var(--vert); }
+.est button:focus-visible { outline: 3px solid var(--vert-mid); outline-offset: 2px; }
+.est-t { display: grid; gap: 2px; min-width: 0; }
+.est-t b { font-weight: 600; }
+.est-t small { color: var(--txt-tert-clair); font-size: 14px; }
+.est-p { font-family: "Libre Caslon Text", serif; font-size: 18px; white-space: nowrap; }
+.est-p-txt { font-family: "Archivo", sans-serif; font-size: 14px; color: var(--txt-tert-clair); white-space: normal; text-align: right; max-width: 10em; }
+.est-voir { justify-self: start; }
+.est-gros { font-family: "Libre Caslon Text", serif; font-size: clamp(44px, 7vw, 76px); line-height: 1.05; }
+.est-gros small { font-family: "Archivo", sans-serif; font-size: 16px; color: var(--txt-tert-clair); white-space: nowrap; }
+.est-tva { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.est-ttc { font-size: 17px; }
+.est-ttc b { font-family: "Libre Caslon Text", serif; font-weight: 400; font-size: 24px; }
+.est-lignes, .est-coche { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.est-lignes li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #e2dac9; }
+.est-lignes li span:last-child { white-space: nowrap; }
+.est-lignes .tot { font-weight: 600; }
+.est-coche { display: grid; gap: 8px; }
+.est-coche li { display: flex; gap: 10px; }
+.est-coche li::before { content: "✓"; color: var(--vert); font-weight: 700; }
+.est-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.est-fiche svg { display: block; width: 100%; max-width: 380px; margin: 0 auto; }
+.est-cours { display: grid; font-size: 14px; color: var(--txt-tert-clair); }
+.est-cours strong { font-family: "Libre Caslon Text", serif; font-weight: 400; font-size: 38px; line-height: 1.2; color: var(--noir); }
+@media (min-width: 640px) { .est-deux { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .est-grille { grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; } .est-fiche { position: sticky; top: 90px; } }
+@media (max-width: 640px) { .est { padding: 72px 4vw; } .est-carte { padding: 20px 16px; } .est-btns .btn { width: 100%; } .est-opt { gap: 10px; } }

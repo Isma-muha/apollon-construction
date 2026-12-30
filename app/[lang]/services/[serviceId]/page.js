@@ -6,6 +6,8 @@ import Reveal from "@/components/Reveal";
 import Ph from "@/components/Ph";
 import JsonLd from "@/components/JsonLd";
 import { Steps, ServiceRows, CaseStudy, Faq, Zones, Pic, PhoneButtons } from "@/components/Blocks";
+import EstimationSdb from "@/components/EstimationSdb";
+import { TXT as EST } from "@/lib/estimation-sdb";
 import BaGroups, { BaOthers } from "@/components/BaGroups";
 import { T, AA, BA_UI, BA_SERVICE, SERVICES, GUIDES, GUIDES_UI, localizeService, LANGS, SITE_URL } from "@/lib/site-data";
 import { pageMetadata, serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/seo";
@@ -62,6 +64,7 @@ export default function ServiceDetail({ params }) {
           </div>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 36 }}>
             <Link href={`/${lang}/contact?service=${s.id}`} className="btn btn-green">{t.sp.quoteBtn}</Link>
+            {s.id === "salle-de-bain" && <a href="#prix" className="btn btn-ivoire">{EST[lang].cta}</a>}
             <PhoneButtons lang={lang} />
           </div>
           {s.primes && (
@@ -84,6 +87,9 @@ export default function ServiceDetail({ params }) {
           ))}
         </Reveal>
       </section>
+
+      {/* Estimation de prix en ligne (prix : lib/estimation-sdb.js) */}
+      {s.id === "salle-de-bain" && <EstimationSdb lang={lang} />}
 
       {/* Body sections */}
       <section style={{ background: "#f3eee4", color: "#0e0f0d", padding: "110px 4vw" }}>

@@ -48,6 +48,10 @@ export default function ContactForm({ fm, services, defaultService, lang = "fr",
         if (v) { keep[k] = v; sessionStorage.setItem("ac_" + k, v); }
       }
       setAds(keep);
+      // Estimation salle de bain faite sur le site : reprise dans le message, modifiable.
+      const est = sessionStorage.getItem("ac_estimation");
+      const msg = formRef.current && formRef.current.elements.namedItem("message");
+      if (est && msg && !msg.value && s === "salle-de-bain") msg.value = est + "\n\n";
     } catch (e) {}
   }, [services]);
 
