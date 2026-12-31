@@ -16,7 +16,7 @@ function Plan({ r, etat, lang, alt }) {
   const dh = d === "baignoire" ? Math.min(1.7, p) : p >= 2 ? 1.2 : 0.9;
   const lav = l >= 2.8 ? 0.9 : 0.6;
   const lx = dl + (l - dl - lav) / 2;
-  const wc = r.estWC || etat.wc === "remplacer" || etat.wc === "creer";
+  const wc = r.estWC || (etat.wc && etat.wc !== "non");
   const tirets = etat.wc === "creer" && !r.estWC ? "4 3" : undefined;
   const yc = r.estWC ? p / 2 : p < 1.2 ? p - 0.3 : p - 0.45;
   const px = !r.estWC && dh > p - 0.6 ? dl + 0.15 : 0.2, pl = r.estWC ? 0.7 : 0.8;
@@ -96,7 +96,7 @@ export default function EstimationSdb({ lang }) {
     if (l.type === "base") return r.mesure ? `${t.taille.mesure} ${piece(r.mesure)}, ${t.gamme.noms[0]}` : `${t.taille[etat.taille]}, ${surface(PRIX.tailles[r.i])}, ${t.gamme.noms[0]}`;
     if (l.type === "gamme") return `${t.gamme.passage} ${t.gamme.noms[r.g]}`;
     if (l.type === "douche") return t.douche[etat.douche][0];
-    if (l.type === "wc") return t.wc.ligne;
+    if (l.type === "wc") return t.wc.ligne[etat.wc];
     return t.options[l.id];
   };
   const resume = () => [
@@ -113,7 +113,7 @@ export default function EstimationSdb({ lang }) {
   const compris = r && fini ? [
     ...t.inclus, r.estWC ? t.murWC : t.mur, t.peinture,
     ...(r.estWC ? [t.wcNeuf] : [t.douche[etat.douche || "receveur"][0]]),
-    ...(!r.estWC && etat.wc === "remplacer" ? [t.wcNeuf] : []),
+    ...(!r.estWC && PRIX.wc[etat.wc] ? [t.wc.ligne[etat.wc]] : []),
     ...r.options.map((o) => t.options[o])
   ] : [];
 
