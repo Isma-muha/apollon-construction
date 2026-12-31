@@ -382,6 +382,18 @@ button { font-family: "Archivo", sans-serif; }
 .est-p { font-family: "Libre Caslon Text", serif; font-size: 18px; white-space: nowrap; }
 .est-p-txt { font-family: "Archivo", sans-serif; font-size: 14px; color: var(--txt-tert-clair); white-space: normal; text-align: right; max-width: 10em; }
 .est-voir { justify-self: start; }
+.est-mesure { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; background: #fff; border: 1px solid #d9d1c0; padding: 16px; }
+.est-mesure label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0; }
+.est-champ { display: flex; align-items: center; border: 1px solid #8f887a; background: #fff; padding-right: 14px; }
+.est-champ:focus-within { border-color: var(--vert); box-shadow: inset 0 0 0 1px var(--vert); }
+.est-champ input { flex: 1; min-width: 0; width: 100%; height: 50px; padding: 0 14px; border: 0; background: none; font: inherit; font-size: 18px; font-weight: 400; color: var(--noir); outline: none; }
+.est-champ i { font-style: normal; font-weight: 400; color: var(--txt-tert-clair); }
+.est-mesure .btn { grid-column: 1 / -1; justify-content: center; text-align: center; }
+.est-mesure .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.est-info { grid-column: 1 / -1; font-size: 15px; line-height: 1.5; }
+.est-info:empty { display: none; }
+.est-ou { margin-top: 8px !important; }
+.est-gros.est-four { font-size: clamp(28px, 3.6vw, 44px); }
 .est-gros { font-family: "Libre Caslon Text", serif; font-size: clamp(44px, 7vw, 76px); line-height: 1.05; }
 .est-gros small { font-family: "Archivo", sans-serif; font-size: 16px; color: var(--txt-tert-clair); white-space: nowrap; }
 .est-tva { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -398,6 +410,6 @@ button { font-family: "Archivo", sans-serif; }
 .est-fiche svg { display: block; width: 100%; max-width: 380px; margin: 0 auto; }
 .est-cours { display: grid; font-size: 14px; color: var(--txt-tert-clair); }
 .est-cours strong { font-family: "Libre Caslon Text", serif; font-weight: 400; font-size: 38px; line-height: 1.2; color: var(--noir); }
-@media (min-width: 640px) { .est-deux { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .est-mesure { grid-template-columns: 1fr 1fr auto; } .est-mesure .btn { grid-column: auto; min-height: 52px; } .est-mesure a.btn { grid-column: 1 / -1; justify-self: start; } .est-deux { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .est-grille { grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; } .est-fiche { position: sticky; top: 90px; } }
 @media (max-width: 640px) { .est { padding: 72px 4vw; } .est-carte { padding: 20px 16px; } .est-btns .btn { width: 100%; } .est-opt { gap: 10px; } }

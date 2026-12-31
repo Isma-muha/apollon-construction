@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { PRIX, TXT, budgetsDe, estimer, euros, supplementGamme } from "@/lib/estimation-sdb";
+import { PRIX, TXT, budgetsDe, estimer, euros, mesurer, prixOption, supplementGamme } from "@/lib/estimation-sdb";
 
-const VIDE = { taille: null, gamme: null, douche: null, wc: null, options: [], tva: 6 };
+const VIDE = { taille: null, long: "", larg: "", gamme: null, douche: null, wc: null, options: [], tva: 6 };
 
 function Plan({ r, etat, lang, alt }) {
-  const { l, p, e } = PRIX.tailles[r.i].plan;
+  const { l, p, e } = r.plan;
   const W = 300, H = 236, x0 = (W - l * e) / 2 + 10, y0 = (H - p * e) / 2 - 10;
   const X = (m) => x0 + m * e, Y = (m) => y0 + m * e, L = (m) => m * e;
   const trait = { fill: "#fbf8f1", stroke: "#0e0f0d", strokeWidth: 1.5 };
@@ -18,7 +18,7 @@ function Plan({ r, etat, lang, alt }) {
   const lx = dl + (l - dl - lav) / 2;
   const wc = r.estWC || etat.wc === "remplacer" || etat.wc === "creer";
   const tirets = etat.wc === "creer" && !r.estWC ? "4 3" : undefined;
-  const yc = r.estWC ? p / 2 : p - 0.45;
+  const yc = r.estWC ? p / 2 : p < 1.2 ? p - 0.3 : p - 0.45;
   const px = !r.estWC && dh > p - 0.6 ? dl + 0.15 : 0.2, pl = r.estWC ? 0.7 : 0.8;
   const cote = { fill: "none", stroke: "#6b6457" }, txt = { fontSize: 12, fill: "#6b6457", textAnchor: "middle" };
   const yb = Y(p) + 20, xg = x0 - 20;
@@ -57,6 +57,11 @@ export default function EstimationSdb({ lang }) {
   const eur = (n) => euros(n, lang);
   const surface = (x) => `${t.jusqua} ${lang === "en" ? x.m2 : String(x.m2).replace(".", ",")} m²`;
 
+  const nombre = (x) => (lang === "en" ? String(x) : String(x).replace(".", ","));
+  const piece = (m) => `${nombre(m.l)} × ${nombre(m.p)} m (${nombre(m.m2)} m²)`;
+  const fourchette = (a, b) => `${t.res.entre} ${eur(a)} ${t.res.et} ${eur(b)}`;
+  const mesure = mesurer(etat.long, etat.larg);
+
   const etapesDe = (taille) => (taille === "wc" ? ["taille", "gamme", "options"] : ["taille", "gamme", "douche", "wc", "options"]);
   const etapes = etapesDe(etat.taille);
   const n = etapes.indexOf(vue);
@@ -73,15 +78,22 @@ export default function EstimationSdb({ lang }) {
   const aller = (v) => { bouge.current = true; setVue(v); };
   const choisir = (cle, v) => {
     const suivant = { ...etat, [cle]: v };
+    if (cle === "taille" && v !== "mesure") { suivant.long = ""; suivant.larg = ""; }
     if (cle === "taille" && v === "wc") { suivant.douche = null; suivant.wc = null; suivant.options = etat.options.filter((o) => o !== "deplace"); }
     setEtat(suivant);
     const liste = etapesDe(suivant.taille);
     aller(liste[liste.indexOf(cle) + 1]);
   };
+  const saisir = (cle, v) => {
+    const suivant = { ...etat, [cle]: v };
+    const m = mesurer(suivant.long, suivant.larg);
+    suivant.taille = m && !m.erreur && !m.visite ? "mesure" : null;
+    setEtat(suivant);
+  };
   const basculer = (o) => setEtat({ ...etat, options: etat.options.includes(o) ? etat.options.filter((x) => x !== o) : [...etat.options, o] });
 
   const nomLigne = (l) => {
-    if (l.type === "base") return `${t.taille[etat.taille]}, ${surface(PRIX.tailles[r.i])}, ${t.gamme.noms[0]}`;
+    if (l.type === "base") return r.mesure ? `${t.taille.mesure} ${piece(r.mesure)}, ${t.gamme.noms[0]}` : `${t.taille[etat.taille]}, ${surface(PRIX.tailles[r.i])}, ${t.gamme.noms[0]}`;
     if (l.type === "gamme") return `${t.gamme.passage} ${t.gamme.noms[r.g]}`;
     if (l.type === "douche") return t.douche[etat.douche][0];
     if (l.type === "wc") return t.wc.ligne;
@@ -92,11 +104,11 @@ export default function EstimationSdb({ lang }) {
     ...r.lignes.map((l) => `- ${nomLigne(l)} : ${eur(l.montant)}`),
     ...(!r.estWC && etat.douche === "receveur" ? [`- ${t.douche.receveur[0]}`] : []),
     ...(!r.estWC && etat.wc === "creer" ? [`- ${t.wc.creer[1]} : ${t.wc.visite}`] : []),
-    `${t.res.total} : ${eur(r.ht)}`,
-    `${t.res.totalTtc} (${etat.tva} %) : ${eur(r.ttc)}`
+    `${t.res.titre} : ${fourchette(r.ht, r.htMax)} ${t.ht}`,
+    `${t.res.tva} ${etat.tva} % : ${fourchette(r.ttc, r.ttcMax)} ${t.res.ttc}`
   ].join("\n").replace(/\u00a0/g, " ");
   // Repris dans le message du formulaire de contact (components/ContactForm.js).
-  const garder = () => { try { sessionStorage.setItem("ac_estimation", resume()); } catch (e) {} };
+  const garder = (texte) => { try { sessionStorage.setItem("ac_estimation", texte); } catch (e) {} };
 
   const compris = r && fini ? [
     ...t.inclus, r.estWC ? t.murWC : t.mur, t.peinture,
@@ -124,12 +136,28 @@ export default function EstimationSdb({ lang }) {
                 </div>
                 <h3 ref={titre} tabIndex={-1}>{t[vue].q}</h3>
                 {t[vue].aide && <p className="est-aide">{t[vue].aide}</p>}
+                {vue === "taille" && (
+                  <form className="est-mesure" onSubmit={(ev) => { ev.preventDefault(); if (etat.taille === "mesure") choisir("taille", "mesure"); }}>
+                    {["long", "larg"].map((cle, k) => (
+                      <label key={cle}>
+                        <span>{t.taille[cle]}</span>
+                        <span className="est-champ"><input type="text" inputMode="decimal" autoComplete="off" maxLength={7} placeholder={t.taille.ex[k]} value={etat[cle]} onChange={(ev) => saisir(cle, ev.target.value)} aria-describedby="est-mesure-info" /><i aria-hidden="true">m</i></span>
+                      </label>
+                    ))}
+                    {!(mesure && mesure.visite) && <button type="submit" className="btn btn-green" disabled={etat.taille !== "mesure"}>{t.taille.continuer}</button>}
+                    <p id="est-mesure-info" className="est-info" aria-live="polite">
+                      {mesure && (mesure.erreur ? t.taille.erreur : mesure.visite ? <><b>{piece(mesure)}</b> {t.taille.grand}</> : r && r.mesure && <><b>{piece(mesure)}</b> {t.des} {eur(r.ht)} {t.ht}</>)}
+                    </p>
+                    {mesure && mesure.visite && <Link href={`/${lang}/contact?service=salle-de-bain`} className="btn btn-green" onClick={() => garder(`${t.resume}\n- ${t.taille.mesure} ${piece(mesure)}\n- ${t.wc.visite}`)}>{t.res.demander}</Link>}
+                  </form>
+                )}
+                {vue === "taille" && <p className="est-aide est-ou">{t.taille.ou}</p>}
                 <div className={vue === "options" ? "est-choix est-deux" : "est-choix"}>
                   {vue === "taille" && PRIX.tailles.map((x) => <Choix key={x.id} on={etat.taille === x.id} titre={t.taille[x.id]} sous={surface(x)} prix={`${t.des} ${eur(x.base)}`} onClick={() => choisir("taille", x.id)} />)}
                   {vue === "gamme" && PRIX.gammes.map((x, g) => <Choix key={x.id} on={etat.gamme === g} titre={t.gamme.noms[g]} sous={`${t.gamme.desc[g]} ${t.gamme.carrelage} ${eur(x.carrelage)}/m².`} prix={g ? `+ ${eur(supplementGamme(r.i, g))}` : t.comprise} texte={!g} onClick={() => choisir("gamme", g)} />)}
                   {vue === "douche" && Object.entries(PRIX.douche).map(([id, v]) => <Choix key={id} on={etat.douche === id} titre={t.douche[id][0]} sous={t.douche[id][1]} prix={v ? `+ ${eur(v)}` : t.comprise} texte={!v} onClick={() => choisir("douche", id)} />)}
                   {vue === "wc" && Object.entries(PRIX.wc).map(([id, v]) => <Choix key={id} on={etat.wc === id} titre={t.wc[id][0]} sous={t.wc[id][1]} prix={v ? `+ ${eur(v)}` : id === "creer" ? t.wc.visite : t.wc.rien} texte={!v} onClick={() => choisir("wc", id)} />)}
-                  {vue === "options" && Object.entries(PRIX.options).filter(([, v]) => v[r.i] !== null).map(([id, v]) => <Choix key={id} on={etat.options.includes(id)} titre={t.options[id]} prix={`+ ${eur(v[r.i])}`} onClick={() => basculer(id)} />)}
+                  {vue === "options" && Object.keys(PRIX.options).filter((id) => prixOption(id, r.i) !== null).map((id) => <Choix key={id} on={etat.options.includes(id)} titre={t.options[id]} prix={`+ ${eur(prixOption(id, r.i))}`} onClick={() => basculer(id)} />)}
                 </div>
                 {vue === "options" && <button type="button" className="btn btn-green est-voir" onClick={() => aller("res")}>{t.options.voir}</button>}
               </>
@@ -138,12 +166,12 @@ export default function EstimationSdb({ lang }) {
               <>
                 <button type="button" className="est-lien" onClick={() => aller("taille")}>{t.res.modifier}</button>
                 <h3 ref={titre} tabIndex={-1}>{t.res.titre}</h3>
-                <p className="est-gros">{eur(r.ht)} <small>{t.ht}</small></p>
+                <p className="est-gros est-four">{fourchette(r.ht, r.htMax)} <small>{t.ht}</small></p>
                 <p className="est-aide" id="est-age">{t.res.age}</p>
                 <div className="est-tva" role="group" aria-labelledby="est-age">
                   {[[6, t.res.plus], [21, t.res.moins]].map(([v, nom]) => <button key={v} type="button" className="est-opt" aria-pressed={etat.tva === v} onClick={() => setEtat({ ...etat, tva: v })}><span className="est-t"><b>{nom}</b><small>{t.res.tva} {v} %</small></span></button>)}
                 </div>
-                <p className="est-ttc">{t.res.soit} <b>{eur(r.ttc)}</b> {t.res.ttc}</p>
+                <p className="est-ttc">{t.res.soit} <b>{fourchette(r.ttc, r.ttcMax)}</b> {t.res.ttc}</p>
                 <h4>{t.res.detail}</h4>
                 <ul className="est-lignes">
                   {r.lignes.map((l, k) => <li key={k}><span>{nomLigne(l)}</span><span>{k ? "+ " : ""}{eur(l.montant)}</span></li>)}
@@ -154,7 +182,7 @@ export default function EstimationSdb({ lang }) {
                 {!r.estWC && etat.wc === "creer" && <p className="est-aide">{t.wc.note}</p>}
                 <p className="est-aide">{t.res.note}</p>
                 <div className="est-btns">
-                  <Link href={`/${lang}/contact?service=salle-de-bain`} className="btn btn-green" onClick={garder}>{t.res.demander}</Link>
+                  <Link href={`/${lang}/contact?service=salle-de-bain`} className="btn btn-green" onClick={() => garder(resume())}>{t.res.demander}</Link>
                   <a className="btn btn-dark" href={`https://wa.me/32499896086?text=${encodeURIComponent(`${t.bonjour}\n\n${resume()}`)}`} target="_blank" rel="noopener noreferrer">{t.res.whatsapp}</a>
                 </div>
               </>
