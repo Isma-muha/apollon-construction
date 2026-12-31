@@ -392,7 +392,7 @@ button { font-family: "Archivo", sans-serif; }
 .est-mesure .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .est-info { grid-column: 1 / -1; font-size: 15px; line-height: 1.5; }
 .est-info:empty { display: none; }
-.est-ou { margin-top: 8px !important; }
+.est-choix[hidden] { display: none; }
 .est-gros.est-four { font-size: clamp(28px, 3.6vw, 44px); }
 .est-gros { font-family: "Libre Caslon Text", serif; font-size: clamp(44px, 7vw, 76px); line-height: 1.05; }
 .est-gros small { font-family: "Archivo", sans-serif; font-size: 16px; color: var(--txt-tert-clair); white-space: nowrap; }

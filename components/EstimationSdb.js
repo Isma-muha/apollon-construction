@@ -151,9 +151,7 @@ export default function EstimationSdb({ lang }) {
                     {mesure && mesure.visite && <Link href={`/${lang}/contact?service=salle-de-bain`} className="btn btn-green" onClick={() => garder(`${t.resume}\n- ${t.taille.mesure} ${piece(mesure)}\n- ${t.wc.visite}`)}>{t.res.demander}</Link>}
                   </form>
                 )}
-                {vue === "taille" && <p className="est-aide est-ou">{t.taille.ou}</p>}
-                <div className={vue === "options" ? "est-choix est-deux" : "est-choix"}>
-                  {vue === "taille" && PRIX.tailles.map((x) => <Choix key={x.id} on={etat.taille === x.id} titre={t.taille[x.id]} sous={surface(x)} prix={`${t.des} ${eur(x.base)}`} onClick={() => choisir("taille", x.id)} />)}
+                <div className={vue === "options" ? "est-choix est-deux" : "est-choix"} hidden={vue === "taille"}>
                   {vue === "gamme" && PRIX.gammes.map((x, g) => <Choix key={x.id} on={etat.gamme === g} titre={t.gamme.noms[g]} sous={`${t.gamme.desc[g]} ${t.gamme.carrelage} ${eur(x.carrelage)}/m².`} prix={g ? `+ ${eur(supplementGamme(r.i, g))}` : t.comprise} texte={!g} onClick={() => choisir("gamme", g)} />)}
                   {vue === "douche" && Object.entries(PRIX.douche).map(([id, v]) => <Choix key={id} on={etat.douche === id} titre={t.douche[id][0]} sous={t.douche[id][1]} prix={v ? `+ ${eur(v)}` : t.comprise} texte={!v} onClick={() => choisir("douche", id)} />)}
                   {vue === "wc" && Object.entries(PRIX.wc).map(([id, v]) => <Choix key={id} on={etat.wc === id} titre={t.wc[id][0]} sous={t.wc[id][1]} prix={v ? `+ ${eur(v)}` : id === "creer" ? t.wc.visite : t.wc.rien} texte={!v} onClick={() => choisir("wc", id)} />)}
