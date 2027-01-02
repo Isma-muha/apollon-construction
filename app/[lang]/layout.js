@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Analytics as VisitCounter } from "@vercel/analytics/next";
 import { LANGS, T } from "@/lib/site-data";
 import LangSetter from "@/components/LangSetter";
 import UtmKeeper from "@/components/UtmKeeper";
@@ -23,6 +24,7 @@ export default function LangLayout({ children, params }) {
       {children}
       <MobileBar lang={lang} />
       <Analytics consent={T[lang].consent} />
+      <VisitCounter />
     </>
   );
 }

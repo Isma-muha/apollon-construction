@@ -5,7 +5,8 @@ contenu repris de l'ancien site (textes SEO, services, primes, avis, coordonnée
 priorité à la rénovation intérieure.
 
 Le formulaire de contact envoie chaque demande par e-mail (SMTP Hostinger) via `app/api/contact`
-— voir « Formulaire » ci-dessous. Pas d'analytics, pas de domaine, pas de déploiement inclus.
+— voir « Formulaire » ci-dessous. Les visites sont comptées par
+Vercel Web Analytics (`@vercel/analytics`, sans cookie, posé dans `app/[lang]/layout.js`).
 
 ## Lancer en local
 
